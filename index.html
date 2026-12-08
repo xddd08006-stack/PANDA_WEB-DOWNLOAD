@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Panda AI v5.2.8 — 24/7 Native Android AI Agent</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
       min-height: 100vh;
@@ -14,10 +14,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 22px 14px;
+      padding: 20px 14px 28px;
       overflow-x: hidden;
       position: relative;
     }
+
+    body.modal-open { overflow: hidden; }
 
     .bg-grid {
       position: fixed;
@@ -58,22 +60,22 @@
       backdrop-filter: blur(16px);
       border: 1px solid rgba(250, 204, 21, 0.34);
       border-radius: 26px;
-      padding: 28px 20px 24px;
+      padding: 26px 18px 24px;
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.8), inset 0 0 28px rgba(250, 204, 21, 0.05);
       text-align: center;
-      animation: fadeUp 0.7s ease-out both;
+      animation: fadeUp 0.65s ease-out both;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(22px); }
+      from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .panda-stage {
       position: relative;
-      width: 116px;
-      height: 116px;
-      margin: 0 auto 14px;
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -89,7 +91,7 @@
 
     .hud-ring-inner {
       position: absolute;
-      inset: 10px;
+      inset: 9px;
       border-radius: 50%;
       border: 2px solid transparent;
       border-top-color: #38bdf8;
@@ -98,7 +100,7 @@
     }
 
     .panda-avatar {
-      font-size: 54px;
+      font-size: 50px;
       line-height: 1;
       filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.48));
       animation: pandaBounce 2.2s ease-in-out infinite;
@@ -109,7 +111,7 @@
     @keyframes spinReverse { to { transform: rotate(-360deg); } }
     @keyframes pandaBounce {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-9px) scale(1.06); }
+      50% { transform: translateY(-8px) scale(1.06); }
     }
 
     .badge {
@@ -125,7 +127,7 @@
       font-weight: 700;
       letter-spacing: 0.9px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .dot {
@@ -139,13 +141,13 @@
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
     h1 {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 850;
       letter-spacing: 0.6px;
       background: linear-gradient(90deg, #ffffff, #facc15 65%, #38bdf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .sub-pill {
@@ -158,14 +160,72 @@
     }
 
     .tagline {
-      font-size: 13.5px;
+      font-size: 13px;
       color: #cbd5e1;
-      line-height: 1.52;
-      margin-bottom: 18px;
+      line-height: 1.5;
+      margin-bottom: 14px;
     }
-
     .tagline b { color: #facc15; font-weight: 700; }
 
+    /* Top Quick Download CTA */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #050a14;
+      font-size: 15px;
+      font-weight: 850;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(250, 204, 21, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-top {
+      padding: 13px 16px;
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 2.8s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      45%, 100% { left: 150%; }
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .section-hint {
+      font-size: 10.5px;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-hint span:last-child { color: #facc15; font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+    /* Clickable Feature Cards */
     .features {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -175,24 +235,51 @@
     }
 
     .feat {
-      background: rgba(7, 13, 25, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.15);
+      position: relative;
+      background: rgba(7, 13, 25, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 15px;
       padding: 11px 12px;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease;
+      outline: none;
     }
 
-    .feat:hover {
-      transform: translateY(-2px);
-      border-color: rgba(250, 204, 21, 0.48);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    @media (hover: hover) {
+      .feat:hover {
+        transform: translateY(-2px);
+        border-color: rgba(250, 204, 21, 0.5);
+        background: rgba(13, 24, 46, 0.92);
+      }
     }
 
-    .feat-icon { font-size: 18px; margin-bottom: 5px; display: block; }
-    .feat-title { font-size: 12.5px; font-weight: 750; color: #f8fafc; margin-bottom: 3px; }
+    .feat:active {
+      transform: scale(0.97);
+      border-color: #facc15;
+    }
+
+    .feat-arrow {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      color: #facc15;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feat-icon { font-size: 19px; margin-bottom: 5px; display: block; }
+    .feat-title { font-size: 12.5px; font-weight: 750; color: #f8fafc; margin-bottom: 3px; padding-right: 18px; }
     .feat-desc { font-size: 11px; color: #94a3b8; line-height: 1.38; }
 
-    /* Interactive Command Demo Box */
+    /* Interactive Demo Box (Balanced 2x2 Grid) */
     .demo-box {
       background: rgba(5, 10, 20, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.26);
@@ -208,54 +295,66 @@
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: #38bdf8;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
+    .preview-tag {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 9.5px;
+      letter-spacing: 0.7px;
+    }
+
     .cmd-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 9px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 10px;
     }
 
     .chip {
-      background: rgba(15, 29, 54, 0.9);
+      background: rgba(15, 29, 54, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.22);
       color: #e2e8f0;
       font-size: 11px;
-      padding: 5px 10px;
-      border-radius: 999px;
+      padding: 7px 8px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: all 0.18s ease;
+      text-align: center;
+      transition: all 0.16s ease;
+      line-height: 1.25;
     }
 
-    .chip:hover, .chip.active {
+    .chip.active {
       background: rgba(250, 204, 21, 0.16);
       border-color: #facc15;
       color: #facc15;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .demo-output {
-      background: rgba(11, 21, 40, 0.92);
+      background: rgba(11, 21, 40, 0.94);
       border-left: 3px solid #facc15;
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       font-size: 11.5px;
       color: #e2e8f0;
-      line-height: 1.42;
-      min-height: 44px;
+      line-height: 1.45;
+      min-height: 48px;
     }
 
     .demo-output span {
       display: block;
       font-size: 10px;
       color: #22c55e;
-      font-weight: 700;
-      margin-bottom: 2px;
+      font-weight: 750;
+      margin-bottom: 3px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -266,7 +365,7 @@
       background: rgba(7, 13, 25, 0.92);
       border: 1px solid rgba(250, 204, 21, 0.2);
       border-radius: 13px;
-      padding: 10px 12px;
+      padding: 10px 10px;
       margin-bottom: 16px;
       font-size: 12px;
     }
@@ -276,48 +375,10 @@
     .meta-label { display: block; color: #64748b; font-size: 10.5px; margin-bottom: 2px; }
     .meta-val { color: #facc15; font-weight: 750; }
 
-    .btn {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 15px 18px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #facc15, #eab308);
-      color: #050a14;
-      font-size: 15.5px;
-      font-weight: 850;
-      text-decoration: none;
-      box-shadow: 0 10px 30px rgba(250, 204, 21, 0.32);
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    .btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-      transform: skewX(-20deg);
-      animation: shimmer 2.8s infinite;
-    }
-
-    @keyframes shimmer {
-      0% { left: -100%; }
-      45%, 100% { left: 150%; }
-    }
-
-    .btn:active { transform: scale(0.97); }
-
     .update-pill {
       display: inline-block;
       margin-top: 12px;
-      padding: 4px 11px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: rgba(34, 197, 94, 0.1);
       border: 1px solid rgba(34, 197, 94, 0.28);
@@ -326,11 +387,86 @@
       font-weight: 600;
     }
 
+    /* 3-Step Mini Setup Strip */
+    .steps-box {
+      margin-top: 14px;
+      background: rgba(7, 13, 25, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 11px 10px;
+    }
+
+    .steps-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 9px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .step {
+      background: rgba(15, 29, 54, 0.65);
+      border-radius: 10px;
+      padding: 8px 6px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(250, 204, 21, 0.16);
+      color: #facc15;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .step-text {
+      font-size: 10.5px;
+      color: #e2e8f0;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
     .note {
       margin-top: 10px;
-      font-size: 11.5px;
+      font-size: 11px;
       color: #94a3b8;
-      line-height: 1.5;
+      line-height: 1.45;
+    }
+
+    /* WhatsApp Support Button */
+    .wa-btn {
+      margin-top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.38);
+      color: #86efac;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .wa-btn:active {
+      transform: scale(0.98);
+      background: rgba(34, 197, 94, 0.22);
     }
 
     .brand-footer {
@@ -342,7 +478,135 @@
       letter-spacing: 0.4px;
     }
 
-    @media (max-width: 360px) {
+    /* Feature Detail Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: #0b1528;
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      text-align: left;
+      transform: translateY(24px);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .modal-icon { font-size: 24px; }
+    .modal-title { font-size: 16px; font-weight: 800; color: #f8fafc; }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #f8fafc;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-points {
+      list-style: none;
+      margin-bottom: 13px;
+    }
+
+    .modal-points li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.48;
+      margin-bottom: 7px;
+    }
+
+    .modal-points li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #facc15;
+      font-weight: 700;
+    }
+
+    .modal-example {
+      background: rgba(5, 10, 20, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #e2e8f0;
+      line-height: 1.42;
+      margin-bottom: 14px;
+    }
+
+    .modal-example b {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #38bdf8;
+      margin-bottom: 3px;
+    }
+
+    .modal-ok {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #050a14;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    @media (max-width: 350px) {
       .features { grid-template-columns: 1fr; }
     }
   </style>
@@ -364,48 +628,70 @@
     <div class="sub-pill">24/7 Autonomous Android AI Agent</div>
     <p class="tagline">Sirf chatbot nahi — tumhara real <b>Android Auto-Pilot</b>. Hands-free phone control, human voice, Bluetooth co-pilot aur emergency rescue — <b>bina kisi PC ke</b>.</p>
 
+    <!-- First-Screen Quick Download Button -->
+    <a class="btn btn-top" href="./PandaAI-v5.2.8.apk" download>
+      ⬇️ Download Panda AI v5.2.8 (3.02 MB)
+    </a>
+
+    <div class="section-hint">
+      <span>Core Capabilities</span>
+      <span>Tap any card for details ↗</span>
+    </div>
+
     <section class="features">
-      <div class="feat">
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(0)">
+        <span class="feat-arrow">↗</span>
         <span class="feat-icon">🎙️</span>
         <div class="feat-title">Human Voice & Mood</div>
-        <div class="feat-desc">Robotic awaaz nahi — real emotion, Hinglish/Banglish flow aur zero-lag replies jo mood samjhe.</div>
+        <div class="feat-desc">Robotic awaaz nahi — real emotion, Hinglish/Banglish flow aur instant replies.</div>
       </div>
-      <div class="feat">
+
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(1)">
+        <span class="feat-arrow">↗</span>
         <span class="feat-icon">⚡</span>
         <div class="feat-title">Hands-Free Auto-Pilot</div>
-        <div class="feat-desc">Sirf bolo — Apps open karna, YouTube songs play karna, ads skip karna aur UI actions khud honge.</div>
+        <div class="feat-desc">Sirf bolo — Apps open karna, YouTube songs play aur ads auto-skip honge.</div>
       </div>
-      <div class="feat">
+
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(2)">
+        <span class="feat-arrow">↗</span>
         <span class="feat-icon">🎧</span>
         <div class="feat-title">Bluetooth Co-Pilot</div>
-        <div class="feat-desc">Phone jeb mein rakho — WhatsApp/SMS alerts earphone mein suno, call aate hi smart auto-mute.</div>
+        <div class="feat-desc">Phone jeb mein rakho — WhatsApp/SMS earphone mein suno, call par auto-mute.</div>
       </div>
-      <div class="feat">
+
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(3)">
+        <span class="feat-arrow">↗</span>
         <span class="feat-icon">👑</span>
         <div class="feat-title">Dynamic VIP Persona</div>
-        <div class="feat-desc">Partner, Family aur Contacts ke liye alag language, nicknames aur custom behavior rules.</div>
+        <div class="feat-desc">Partner, Family aur Contacts ke liye alag language, nicknames aur custom rules.</div>
       </div>
-      <div class="feat">
+
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(4)">
+        <span class="feat-arrow">↗</span>
         <span class="feat-icon">🛡️</span>
         <div class="feat-title">Secret GPS & Battery Guard</div>
-        <div class="feat-desc">Phone silent par kho jaye ya battery low ho — secret SMS se live GPS, loud ring aur VIP alert.</div>
+        <div class="feat-desc">Phone silent par kho jaye ya battery low ho — secret SMS se GPS & VIP alert.</div>
       </div>
-      <div class="feat">
-        <span class="feat-icon">🫧</span>
-        <div class="feat-title">Floating Orb • 100% Native</div>
-        <div class="feat-desc">Kisi bhi app ke upar 1-tap AI access. Zero PC link required, ultra-low battery drain & local privacy.</div>
+
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(5)">
+        <span class="feat-arrow">↗</span>
+        <span class="feat-icon">🔮</span>
+        <div class="feat-title">Floating Orb • Native</div>
+        <div class="feat-desc">Kisi bhi app ke upar 1-tap AI access. Zero PC required, local data privacy.</div>
       </div>
     </section>
 
     <div class="demo-box">
       <div class="demo-label">
-        <span>⚡ Try Saying to Panda (Tap to Preview)</span>
-        <span>LIVE</span>
+        <span>⚡ Try Saying to Panda</span>
+        <span class="preview-tag">PREVIEW</span>
       </div>
       <div class="cmd-chips">
-        <button type="button" class="chip active" onclick="setDemo(0, this)">"YouTube par song chalao"</button>
+        <button type="button" class="chip active" onclick="setDemo(0, this)">"YouTube song chalao"</button>
         <button type="button" class="chip" onclick="setDemo(1, this)">"Nind nahi aa rahi..."</button>
-        <button type="button" class="chip" onclick="setDemo(2, this)">"PANDA LOC (SMS)"</button>
+        <button type="button" class="chip" onclick="setDemo(2, this)">"Bluetooth pe sunao"</button>
+        <button type="button" class="chip" onclick="setDemo(3, this)">"PANDA LOC (SMS)"</button>
       </div>
       <div class="demo-output" id="demoOut">
         <span>✓ Auto-Pilot Executed</span>
@@ -420,7 +706,7 @@
       </div>
       <div class="meta-item">
         <span class="meta-label">APK Size</span>
-        <span class="meta-val">3.92 MB</span>
+        <span class="meta-val">3.02 MB</span>
       </div>
       <div class="meta-item">
         <span class="meta-label">Architecture</span>
@@ -434,9 +720,50 @@
 
     <div class="update-pill">🔒 Safe Direct Update — Purana data & VIP rules safe rahenge</div>
 
-    <p class="note">Download ke baad file par tap karke install karein. Agar browser permission maange toh <b>Allow from this source</b> on karein.</p>
+    <div class="steps-box">
+      <div class="steps-title">30-Second Quick Setup</div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">APK Download & Install</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Allow App Permissions</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Start Talking Hands-Free</div>
+        </div>
+      </div>
+      <p class="note">Install ke time agar browser warning de toh <b>Allow from this source</b> on karein. Play Protect popup aaye toh <b>More details → Install anyway</b> tap karein.</p>
+    </div>
+
+    <a class="wa-btn" href="https://wa.me/917059541746?text=Hi%2C%20mujhe%20Panda%20AI%20v5.2.8%20setup%20ya%20Pro%20plan%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener">
+      💬 Need Setup Help or Pro Plan? WhatsApp Us
+    </a>
+
     <div class="brand-footer">🐼 PANDA AI • Built for Android • Official Distribution</div>
   </main>
+
+  <!-- Feature Details Bottom Sheet Modal -->
+  <div class="modal-backdrop" id="featureModal" onclick="if(event.target === this) closeFeature()">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon" id="mIcon">🎙️</span>
+          <div class="modal-title" id="mTitle">Feature Title</div>
+        </div>
+        <button type="button" class="modal-close" onclick="closeFeature()" aria-label="Close">×</button>
+      </div>
+      <ul class="modal-points" id="mPoints"></ul>
+      <div class="modal-example">
+        <b>Real-World Example</b>
+        <span id="mExample"></span>
+      </div>
+      <button type="button" class="modal-ok" onclick="closeFeature()">Got It</button>
+    </div>
+  </div>
 
   <script>
     const demos = [
@@ -449,8 +776,75 @@
         text: '"Raat ke 2 baj rahe hain, din bhar kaafi thak gaye ho... batao kya chal raha hai dimag mein?"'
       },
       {
+        tag: "🎧 Bluetooth Earphone Co-Pilot",
+        text: '"VIP WhatsApp message aaya hai — earphones mein read kar diya, aur call aate hi auto-mute!"'
+      },
+      {
         tag: "🛡️ Emergency Rescue Triggered",
         text: '"Silent mode override + Live Google Maps GPS link & battery status VIP number par auto-send!"'
+      }
+    ];
+
+    const featureDetails = [
+      {
+        icon: "🎙️",
+        title: "Human Voice & Mood Engine",
+        points: [
+          "Normal robotic TTS nahi — natural human voice jo tumhara mood aur waqt samajh kar baat karti hai.",
+          "Pure Hinglish, Native Banglish aur English mein bina atak ke natural flow.",
+          "Local smart audio caching jisse repeat alerts zero-lag par turant play hote hain."
+        ],
+        example: 'Raat ko bol kar dekho: "Aaj bohot thak gaya hoon, kuch samajh nahi aa raha" — Panda bilkul ek close companion ki tarah baat karegi.'
+      },
+      {
+        icon: "⚡",
+        title: "Hands-Free Phone Auto-Pilot",
+        points: [
+          "Sirf awaaz se WhatsApp, YouTube, Facebook ya koi bhi installed app direct open karo.",
+          "YouTube par pasand ka song chalao aur bich mein aane wale skippable ads ko Panda khud skip karegi.",
+          "Accessibility Engine se bina screen touch kiye daily actions execute hote hain."
+        ],
+        example: 'Voice Command: "YouTube par Arijit Singh ka song chalao" — App open, search, play aur ad skip sab automatic.'
+      },
+      {
+        icon: "🎧",
+        title: "Bluetooth Earphone Co-Pilot",
+        points: [
+          "Bike chalate waqt ya phone jeb mein hone par important WhatsApp/SMS seedha earphones mein suno.",
+          "Smart Call Sense: Normal ya WhatsApp call aate hi Panda khud chup (auto-mute) ho jati hai.",
+          "Priority contacts ke missed calls aur urgent messages par instant audio alert."
+        ],
+        example: 'Phone jeb mein rakha hai aur VIP ka message aaya — screen khole bina seedha Bluetooth earphone mein message sunai dega.'
+      },
+      {
+        icon: "👑",
+        title: "Dynamic VIP Persona Brain",
+        points: [
+          "Partner, Mother, Sister, Brother ya Boss — har VIP contact ke liye alag Relation aur Language set karo.",
+          "Har insaan ke liye custom Nicknames aur personal Behavior Rules save rehte hain.",
+          "Cross-app context memory taaki har VIP ke saath tone aur response 100% accurate rahe."
+        ],
+        example: 'Maa ke liye respectful Hindi/Bengali tone aur Partner ke liye alag caring nickname + Banglish/Hinglish style — ek hi AI mein.'
+      },
+      {
+        icon: "🛡️",
+        title: "Secret GPS & Battery Rescue",
+        points: [
+          "Agar phone silent par kahin kho jaye, toh dusre number se secret SMS bhej kar phone ko loud ring karwao.",
+          "Secret location SMS par Panda khud live Google Maps GPS link reply mein bhej deti hai.",
+          "Battery critical hone par phone band hone se pehle VIP family number ko auto-alert SMS."
+        ],
+        example: 'Dusre phone se SMS bhejo: "PANDA LOC" — turant phone ka live GPS location aur battery percentage wapas SMS mein mil jayega.'
+      },
+      {
+        icon: "🔮",
+        title: "Floating Orb • 100% Native",
+        points: [
+          "Kisi bhi app ke upar Floating Orb se 1-tap mein Panda ko bulakar baat ya command do.",
+          "100% Native Android app — koi laptop, PC server ya extra bridge ki zaroorat nahi.",
+          "Ultra-low battery architecture aur saare personal VIP rules & data tumhare phone mein local safe rehte hain."
+        ],
+        example: 'Instagram ya WhatsApp chalate waqt bas Floating Orb par tap karo — app chhode bina turant command execute ho jayega.'
       }
     ];
 
@@ -460,6 +854,40 @@
       const box = document.getElementById('demoOut');
       box.innerHTML = '<span>' + demos[idx].tag + '</span>' + demos[idx].text;
     }
+
+    function openFeature(idx) {
+      const f = featureDetails[idx];
+      document.getElementById('mIcon').textContent = f.icon;
+      document.getElementById('mTitle').textContent = f.title;
+      document.getElementById('mExample').textContent = f.example;
+      const ul = document.getElementById('mPoints');
+      ul.innerHTML = '';
+      f.points.forEach(p => {
+        const li = document.createElement('li');
+        li.textContent = p;
+        ul.appendChild(li);
+      });
+      document.getElementById('featureModal').classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeFeature() {
+      document.getElementById('featureModal').classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeFeature();
+    });
+
+    document.querySelectorAll('.feat').forEach((card, idx) => {
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openFeature(idx);
+        }
+      });
+    });
   </script>
 </body>
 </html>
