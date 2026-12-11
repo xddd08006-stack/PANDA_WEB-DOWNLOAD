@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panda AI v5.2.8 — Native Android AI Operating Assistant</title>
+  <title>Panda AI v5.2.8 — 24/7 Personal Android AI Assistant</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
 
@@ -32,7 +32,6 @@
       pointer-events: none;
     }
 
-    /* GPU-Free Radial Glows (Identical look, 0% mobile frame drop) */
     .glow-orb {
       position: fixed;
       width: 440px;
@@ -62,7 +61,6 @@
       z-index: 90;
     }
 
-    /* Smooth GPU-only states (No sudden snap / no outline jitter) */
     .wk-hidden {
       opacity: 0 !important;
       visibility: hidden;
@@ -224,7 +222,6 @@
     }
     .tagline b { color: #facc15; font-weight: 700; }
 
-    /* Evergreen Spec Highlights (Zero hardcoded counts) */
     .spec-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -478,7 +475,7 @@
       padding: 8px 10px;
       font-size: 11.2px;
       color: #cbd5e1;
-      line-height: 1.4;
+      line-height: 1.42;
     }
     .tool-item b {
       color: #facc15;
@@ -486,27 +483,6 @@
       display: block;
       margin-bottom: 2px;
       font-size: 11.5px;
-    }
-
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 6px;
-    }
-    .t-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 9px;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.26);
-      color: #7dd3fc;
-    }
-    .t-pill.gold {
-      background: rgba(250, 204, 21, 0.1);
-      border-color: rgba(250, 204, 21, 0.3);
-      color: #fde047;
     }
 
     .safety-banner {
@@ -517,28 +493,9 @@
       padding: 9px 10px;
       font-size: 10.8px;
       color: #dcfce7;
-      line-height: 1.44;
+      line-height: 1.45;
     }
     .safety-banner b { color: #4ade80; }
-    .safety-banner code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 9.8px;
-      color: #86efac;
-      background: rgba(34, 197, 94, 0.14);
-      padding: 0 4px;
-      border-radius: 4px;
-    }
-
-    .honest-note {
-      margin-top: 8px;
-      font-size: 10.3px;
-      color: #94a3b8;
-      line-height: 1.42;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px dashed rgba(148, 163, 184, 0.25);
-    }
 
     .hide-more-btn {
       width: 100%;
@@ -886,7 +843,7 @@
 
   <main class="card" id="mainCard">
     <div class="top-hud">
-      <div class="build-status" id="buildStatus"><span class="dot"></span> LIVE OS</div>
+      <div class="build-status" id="buildStatus"><span class="dot"></span> LIVE READY</div>
       <button type="button" class="replay-btn" onclick="WorkerSwarm.replay()">↻ Replay</button>
     </div>
 
@@ -898,15 +855,15 @@
 
     <div class="badge" data-job="drag" data-wave="0" data-from="right"><span class="dot"></span> Official Stable Build • <span data-ver>v5.2.8</span></div>
     <h1 id="heroTitle" data-job="type" data-wave="1">PANDA AI</h1>
-    <div class="sub-pill" id="heroSub" data-job="type" data-wave="1">Native Android AI Operating Assistant</div>
-    <p class="tagline" data-job="box" data-wave="2">Sirf chatbot nahi — tumhara real <b>Android Auto-Pilot</b>. Native Kotlin Architecture, Autonomous Action Tools, Live Voice aur <b>Zero-Delete Hardware Lock</b> — 100% Free Gemini API ready.</p>
+    <div class="sub-pill" id="heroSub" data-job="type" data-wave="1">24/7 Personal Android AI Assistant</div>
+    <p class="tagline" data-job="box" data-wave="2">Sirf chatbot nahi — tumhara smart <b>Hands-Free Assistant</b>. Natural voice, daily phone control, smart auto-replies aur <b>100% Local Privacy</b> — bina kisi PC ke.</p>
 
-    <!-- Evergreen Spec Strip (Never needs manual count updates) -->
+    <!-- Clean Customer-Friendly Highlights -->
     <div class="spec-strip">
-      <div class="spec-pill" data-job="drag" data-wave="2" data-from="left"><span class="spec-num">100%</span><span class="spec-lbl">Native OS</span></div>
-      <div class="spec-pill" data-job="drag" data-wave="2" data-from="top"><span class="spec-num">0.05s</span><span class="spec-lbl">Local Reflex</span></div>
-      <div class="spec-pill" data-job="drag" data-wave="2" data-from="bottom"><span class="spec-num">Zero</span><span class="spec-lbl">Delete Lock</span></div>
-      <div class="spec-pill" data-job="drag" data-wave="2" data-from="right"><span class="spec-num">Free</span><span class="spec-lbl">Gemini API</span></div>
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="left"><span class="spec-num">100%</span><span class="spec-lbl">Native App</span></div>
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="top"><span class="spec-num">24/7</span><span class="spec-lbl">Live Voice</span></div>
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="bottom"><span class="spec-num">100%</span><span class="spec-lbl">Data Safe</span></div>
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="right"><span class="spec-num">Zero</span><span class="spec-lbl">PC Needed</span></div>
     </div>
 
     <!-- First-Screen Quick Download Button -->
@@ -915,62 +872,62 @@
     </a>
 
     <div class="section-hint" data-job="box" data-wave="3">
-      <span>Core Systems</span>
-      <span>Tap card for details ↗</span>
+      <span>Core Highlights</span>
+      <span>Tap any card for details ↗</span>
     </div>
 
     <section class="features">
       <div class="feat" role="button" tabindex="0" onclick="openFeature(0)" data-job="drag" data-wave="4" data-from="left">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">🧠</span>
-        <div class="feat-title">SSE Brain &amp; Agent Loop</div>
-        <div class="feat-desc">Instant word-by-word typing, Fast/Deep Thinking router aur 0.05s offline reflex.</div>
+        <div class="feat-title">Fast &amp; Smart AI Brain</div>
+        <div class="feat-desc">Instant live replies, deep research mode, aur natural Hinglish/Banglish flow.</div>
       </div>
 
       <div class="feat" role="button" tabindex="0" onclick="openFeature(1)" data-job="drag" data-wave="4" data-from="right">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">🎙️</span>
-        <div class="feat-title">Holo-Voice &amp; Floating Orb</div>
-        <div class="feat-desc">Two-way live voice call, Kore voice cache aur Maps-safe Bluetooth Co-Pilot.</div>
+        <div class="feat-title">Live Voice &amp; Floating Orb</div>
+        <div class="feat-desc">Real human jaisi voice baat-cheet, 1-tap Floating Orb aur Bluetooth earphone support.</div>
       </div>
 
       <div class="feat" role="button" tabindex="0" onclick="openFeature(2)" data-job="drag" data-wave="5" data-from="left">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">⚡</span>
-        <div class="feat-title">WhatsApp &amp; Screen Pilot</div>
-        <div class="feat-desc">WhatsApp send/read/call, YouTube auto-play aur muscle-memory screen tap.</div>
+        <div class="feat-title">Hands-Free App Control</div>
+        <div class="feat-desc">Sirf bolo — WhatsApp messages, YouTube songs aur daily apps bina touch kiye chalao.</div>
       </div>
 
       <div class="feat" role="button" tabindex="0" onclick="openFeature(3)" data-job="drag" data-wave="5" data-from="right">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">📞</span>
-        <div class="feat-title">Calls, VIP &amp; Auto-SMS</div>
-        <div class="feat-desc">Smart VIP calls, auto-SMS reply cooldown aur auto-expiring driving/meeting status.</div>
+        <div class="feat-title">Calls, VIP &amp; Auto-Reply</div>
+        <div class="feat-desc">VIP family priority, driving ya meeting mein polite auto-reply aur smart summaries.</div>
       </div>
 
       <div class="feat" role="button" tabindex="0" onclick="openFeature(4)" data-job="drag" data-wave="6" data-from="left">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">💼</span>
         <div class="feat-title">Finance &amp; Daily Secretary</div>
-        <div class="feat-desc">UPI/Bank expense tracker, EMI scheduler, safe reminder delete &amp; daily briefings.</div>
+        <div class="feat-desc">Daily kharch tracking, bill reminders, alarms aur subah-shaam ka smart briefing.</div>
       </div>
 
       <div class="feat" role="button" tabindex="0" onclick="openFeature(5)" data-job="drag" data-wave="6" data-from="right">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">🛡️</span>
-        <div class="feat-title">100% Zero-Delete Lock</div>
-        <div class="feat-desc">Hardcoded delete/uninstall block, System Settings lock, secret GPS &amp; local privacy.</div>
+        <div class="feat-title">100% Safe &amp; Private</div>
+        <div class="feat-desc">Tumhari files, photos aur phone settings hamesha safe — saara data local rehta hai.</div>
       </div>
     </section>
 
-    <!-- MORE BUTTON: Clean, Evergreen, Future-Proof -->
+    <!-- MORE BUTTON: Clean Customer Showcase -->
     <button type="button" class="more-btn" id="moreBtn" aria-expanded="false" onclick="toggleMore()" data-job="drag" data-wave="7" data-from="bottom">
       ✨ More Features ▾
     </button>
 
     <section class="more-drawer" id="moreDrawer">
       <div class="drawer-head">
-        <span>🐼 Complete <span data-ver>v5.2.8</span> Showcase</span>
+        <span>🐼 Explore Panda AI <span data-ver>v5.2.8</span></span>
         <span>Swipe Tabs →</span>
       </div>
       <div class="cat-tabs" id="catTabs"></div>
@@ -981,31 +938,27 @@
       <ul class="tool-list" id="catList"></ul>
 
       <div class="safety-banner">
-        <b>🛡️ Hardware-Grade Zero-Delete Guarantee (100% Code-Locked):</b> App mein storage delete permission nahi hai. Har Accessibility tap par <code>delete</code>, <code>uninstall</code>, <code>erase</code>, <code>format</code>, <code>clear data</code>, <code>trash</code>, <code>factory reset</code> aur Android System Settings strictly blocked hain — galat voice command par bhi kuch delete nahi ho sakta.
-      </div>
-
-      <div class="honest-note">
-        <b>Transparency Note:</b> Android OS security ki wajah se WhatsApp/YouTube/Screen automation tab kaam karta hai jab phone unlocked &amp; screen ON ho. App 100% Free Gemini API keys (BYOK) par chalta hai — zero compulsory monthly API bill.
+        <b>🛡️ 100% Privacy &amp; Safety Promise:</b> Tumhara saara personal data, reminders aur VIP settings sirf tumhare phone mein safe rehte hain. Panda kabhi bhi tumhari photos, files ya phone settings ko change nahi karta.
       </div>
 
       <button type="button" class="hide-more-btn" onclick="toggleMore()">▴ Collapse More Features</button>
     </section>
 
-    <!-- Live SSE Typing Preview -->
+    <!-- Interactive Live Command Preview -->
     <div class="demo-box" data-job="box" data-wave="7">
       <div class="demo-label">
-        <span>⚡ Live SSE Command Preview</span>
-        <span class="preview-tag">TAP TO STREAM</span>
+        <span>⚡ Try Saying to Panda</span>
+        <span class="preview-tag">TAP TO PREVIEW</span>
       </div>
       <div class="cmd-chips">
         <button type="button" class="chip active" onclick="setDemo(0, this)">"30 min driving hoon"</button>
-        <button type="button" class="chip" onclick="setDemo(1, this)">"WhatsApp + YouTube"</button>
+        <button type="button" class="chip" onclick="setDemo(1, this)">"YouTube song chalao"</button>
         <button type="button" class="chip" onclick="setDemo(2, this)">"Good Morning Panda"</button>
         <button type="button" class="chip" onclick="setDemo(3, this)">"SBI reminder hatao"</button>
       </div>
       <div class="demo-output" id="demoOut">
-        <span class="d-tag">🚗 SET_STATUS • Auto-Expires in 30m</span>
-        <span id="demoText">"Status 30 min Driving set! Incoming SMS/callers ko polite auto-reply milega aur time khatam hote hi status khud clear ho jayega."</span>
+        <span class="d-tag">🚗 Smart Driving Status Active</span>
+        <span id="demoText">"Done Sir! Agle 30 min tak koi bhi message aayega toh Panda politely bata degi ki aap drive kar rahe ho — time khatam hote hi apne aap normal ho jayega."</span>
       </div>
     </div>
 
@@ -1019,8 +972,8 @@
         <span class="meta-val" data-size>3.02 MB</span>
       </div>
       <div class="meta-item">
-        <span class="meta-label">Architecture</span>
-        <span class="meta-val">100% Native</span>
+        <span class="meta-label">Platform</span>
+        <span class="meta-val">Android App</span>
       </div>
     </div>
 
@@ -1028,7 +981,7 @@
       ⬇️ Download Panda AI <span data-ver>v5.2.8</span>
     </a>
 
-    <div class="update-pill" data-job="drag" data-wave="9" data-from="bottom">🔒 Safe Direct Update — Purana data, VIP rules &amp; Zero-Delete Lock safe rahenge</div>
+    <div class="update-pill" data-job="drag" data-wave="9" data-from="bottom">🔒 Safe Direct Update — Purana data &amp; VIP settings safe rahenge</div>
 
     <div class="steps-box" data-job="box" data-wave="9">
       <div class="steps-title">30-Second Quick Setup</div>
@@ -1039,21 +992,21 @@
         </div>
         <div class="step">
           <div class="step-num">2</div>
-          <div class="step-text">Add Free Gemini API Key</div>
+          <div class="step-text">Quick 1-Time Setup</div>
         </div>
         <div class="step">
           <div class="step-num">3</div>
-          <div class="step-text">Start Hands-Free Control</div>
+          <div class="step-text">Start Talking Hands-Free</div>
         </div>
       </div>
-      <p class="note">Install ke time browser warning de toh <b>Allow from this source</b> on karein. Play Protect popup par <b>More details → Install anyway</b> tap karein.</p>
+      <p class="note">Direct APK install ke time agar phone puche toh <b>Allow from this source</b> on karein. Install ke baad simple 1-minute setup mein app ready ho jayegi.</p>
     </div>
 
     <a class="tg-btn" data-tg href="https://t.me/PandaAI_Official_DEEP?text=Hi%2C%20mujhe%20Panda%20AI%20v5.2.8%20setup%20ya%20Pro%20plan%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" data-job="drag" data-wave="10" data-from="bottom">
       ✈️ Need Setup Help or Pro Plan? Message on Telegram
     </a>
 
-    <div class="brand-footer" data-job="type" data-wave="10">🐼 PANDA AI v5.2.8 • Native Android AI OS • Official Distribution</div>
+    <div class="brand-footer" data-job="type" data-wave="10">🐼 PANDA AI v5.2.8 • Built for Android • Official Download</div>
   </main>
 
   <!-- Feature Details Bottom Sheet Modal -->
@@ -1091,7 +1044,7 @@
       const apkHref = APP_CONFIG.customApkFile || ("./PandaAI-" + vTag + ".apk");
       const tgText = encodeURIComponent("Hi, mujhe Panda AI " + vTag + " setup ya Pro plan ke baare mein jaankari chahiye.");
 
-      document.title = "Panda AI " + vTag + " — Native Android AI Operating Assistant";
+      document.title = "Panda AI " + vTag + " — 24/7 Personal Android AI Assistant";
       document.querySelectorAll("[data-ver]").forEach(el => { el.textContent = vTag; });
       document.querySelectorAll("[data-size]").forEach(el => { el.textContent = APP_CONFIG.apkSize; });
       document.querySelectorAll("[data-apk]").forEach(el => { el.setAttribute("href", apkHref); });
@@ -1100,28 +1053,28 @@
       });
       const footer = document.querySelector(".brand-footer");
       if (footer) {
-        footer.textContent = "🐼 PANDA AI " + vTag + " • Native Android AI OS • Official Distribution";
+        footer.textContent = "🐼 PANDA AI " + vTag + " • Built for Android • Official Download";
         footer.dataset.origText = footer.textContent;
       }
     }
 
-    /* ===== 1. LIVE SSE DEMO STREAMING ===== */
+    /* ===== 1. INTERACTIVE PREVIEW DEMOS (100% CUSTOMER FRIENDLY) ===== */
     const demos = [
       {
-        tag: "🚗 SET_STATUS • Auto-Expires in 30m",
-        text: '"Status 30 min Driving set! Incoming SMS/callers ko polite auto-reply milega aur time khatam hote hi status khud clear ho jayega."'
+        tag: "🚗 Smart Driving Status Active",
+        text: '"Done Sir! Agle 30 min tak koi bhi message aayega toh Panda politely bata degi ki aap drive kar rahe ho — time khatam hote hi apne aap normal ho jayega."'
       },
       {
-        tag: "✓ Autonomous Agent Loop Executed",
-        text: '"Ji Sir, contact match karke WhatsApp message send kar diya aur YouTube par song play ho gaya — Bluetooth audio glitch-free hai."'
+        tag: "🎵 Hands-Free Media Executed",
+        text: '"Ji Sir, YouTube open karke aapka favourite song play kar diya — bina screen touch kiye sab ready hai."'
       },
       {
-        tag: "🌅 Morning Briefing • Live Sync",
-        text: '"Good Morning Sir! 2 VIP alerts unread hain, aaj 1 client payment scheduled hai aur kal ka total UPI cashflow ₹1,450 raha."'
+        tag: "☀️ Daily Morning Briefing",
+        text: '"Good Morning Sir! Aaj 2 zaroori messages unread hain, 1 payment due hai aur kal ka total kharch ₹1,450 raha."'
       },
       {
-        tag: "🛡️ DELETE_REMINDER • Honest Lock Verified",
-        text: '"SBI ke 2 reminders save hain (Dec & Jan). Galti se dono delete na hon isliye confirm karo Sir — kaunsa wala hatana hai?"'
+        tag: "✓ Smart Double-Check Protection",
+        text: '"SBI ke 2 reminders save hain (Dec & Jan). Galti se galat wala na hate isliye confirm karo Sir — kaunsa wala hatana hai?"'
       }
     ];
 
@@ -1148,72 +1101,69 @@
       }, 18);
     }
 
-    /* ===== 2. CORE FEATURE CARD MODAL DETAILS ===== */
+    /* ===== 2. CORE FEATURE CARD MODAL DETAILS (ZERO TECH JARGON) ===== */
     const featureDetails = [
       {
         icon: "🧠",
-        title: "Core AI Brain & Speed Engine",
+        title: "Fast & Smart AI Brain",
         points: [
-          "SSE Live Token Streaming: Official Gemini App jaisa instant word-by-word typing — zero full-wait lag.",
-          "Fast vs Deep Thinking Router: Normal chat zero-lag Fast Mode par; Deep Research ON par high-thinking auto-activate.",
-          "0.05s Zero-API Local Reflex + Offline Brain + Auto-Heal Multi-Key Rotation (zero rate-limit crash).",
-          "Honest Tool-Result Lock & Intent-First AI: Normal venting par bina permission call/SMS nahi, aur fail hone par 100% sach report."
+          "Turant word-by-word live replies — poora jawab aane ka wait nahi karna padta.",
+          "Deep Research Mode: Bade sawal, bills, photos ya PDFs ko detail mein samajh kar saaf jawab deta hai.",
+          "Pure Hinglish, Banglish aur English mein bilkul natural insaan ki tarah baat-cheet.",
+          "Live news, mausam, gold rate aur daily updates ek hi jagah par."
         ],
-        example: 'Photos, PDFs, audio aur video ek saath attach karke analyze karwao ya live gold/stock prices & news check karo.'
+        example: 'Kisi bill ya document ki photo bhej kar poocho "Iska total aur zaroori points batao" — Panda seconds mein explain kar degi.'
       },
       {
         icon: "🎙️",
-        title: "Holo-Voice, Floating Orb & Bluetooth",
+        title: "Live Voice & Floating Orb",
         points: [
-          "Low-latency two-way WebSocket Live Voice call with real-time subtitles, VAD aur hands-free tool execution.",
-          "Kore Natural AI Voice + local WAV cache taaki repeat audio par API quota waste na ho.",
-          "Floating Panda Orb se kisi bhi app ke upar 1-tap access + Home-screen-only clean 🫧 toggle.",
-          "Smart Bluetooth Co-Pilot: Phone call par instant mute aur Live band hote hi SCO cleanly release (Google Maps/music glitch-free)."
+          "Two-way Live Voice Call jisme aap bilkul ek personal assistant ki tarah real-time baat kar sakte ho.",
+          "Natural human-like voice jo aapka mood aur samay samajh kar respond karti hai.",
+          "Floating Panda Orb se kisi bhi app ke upar 1-tap mein Panda ko bulao — app band karne ki zaroorat nahi.",
+          "Bluetooth Earphone Support: Phone jeb mein rakho, important alerts seedha earphone mein suno aur call aate hi apne aap silent ho jati hai."
         ],
-        example: 'Bike chalate waqt earphones par VIP briefing suno — Google Maps navigation aur phone calls bina kisi glitch ke chalenge.'
+        example: 'Bike chalate waqt ya kaam ke beech phone jeb mein rakho — zaroori VIP message seedha earphones mein sunai dega.'
       },
       {
         icon: "⚡",
-        title: "WhatsApp & Universal Screen Autopilot",
+        title: "Hands-Free App Control",
         points: [
-          "WHATSAPP_SEND, WHATSAPP_READ aur WHATSAPP_CALL voice/text command par direct execute hote hain.",
-          "YOUTUBE tool search karke automatically first video play karta hai.",
-          "READ_SCREEN & CLICK_TEXT: Active app ki screen padhkar text type aur target button smart tap (Muscle-Memory UI Cache)."
+          "Sirf awaaz se WhatsApp message bhejna, unread chats sunna aur voice ya video call lagana.",
+          "YouTube par pasand ka song ya video bina type kiye seedha play karwana.",
+          "Phone mein installed koi bhi app 1 voice command par turant open karna."
         ],
-        example: 'Command: "WhatsApp par unread message padh kar sunao aur reply bhej do" — Panda Accessibility Engine khud execute karegi.'
+        example: 'Bas bolo: "YouTube par Arijit Singh ka song chalao" ya "WhatsApp par latest unread message sunao" — sab hands-free ho jayega.'
       },
       {
         icon: "📞",
-        title: "Calls, VIP Priority & Smart SMS",
+        title: "Calls, VIP & Auto-Reply",
         points: [
-          "Direct CALL, SEARCH_CONTACT (emoji-safe VIP matching), CALL_LOG, READ_SMS aur SEND_SMS.",
-          "Auto SMS Reply Engine with smart manual reply cooldown safety.",
-          "SET_STATUS Bridge: Temporary driving/meeting status jo auto-replies handle karke time khatam hone par khud clear ho jata hai.",
-          "SEARCH_NOTIFS: WhatsApp, Bank aur saare apps ke notifications keyword se search."
+          "Family, Partner aur VIP contacts ke liye alag priority, language aur respectful tone set karo.",
+          "Driving ya Meeting Status: "30 min busy hoon" bolte hi incoming messages ko polite auto-reply milta hai aur time pura hone par status khud hat jata hai.",
+          "Missed calls, recent SMS aur app notifications ki quick summary 1 command mein."
         ],
-        example: 'Bolo: "30 min meeting mein hoon" — callers/texters ko auto-info milegi aur 30 min baad status automatic reset.'
+        example: 'Bolo: "Main 45 min driving pe hoon" — sabko polite update mil jayega aur 45 min baad normal mode apne aap wapas aa jayega.'
       },
       {
         icon: "💼",
-        title: "Personal Secretary, Finance & Memory",
+        title: "Finance & Daily Secretary",
         points: [
-          "LOG_EXPENSE, EXPENSE_REPORT aur SCHEDULE_PAYMENT se daily kharch, UPI debit-credit aur EMI/client dates track karo.",
-          "Safe Reminder Manager: Keyword se list/delete karo — multiple match par bulk-delete block karke exact confirm poochta hai.",
-          "Executive Routines: Good Morning par VIP + tasks/payments briefing; Good Night par daily cashflow wrap-up.",
-          "Long-Term Memory (REMEMBER, FORGET_MEMORY, SAVE_DATE) + LEARN_RULE self-learning mood engine."
+          "Daily kharch, UPI payments aur upcoming bills ya client dates aasani se track karo.",
+          "Smart Reminders & Alarms: Waqt par yaad dilana aur galti se koi zaroori reminder na hate iske liye double-check confirmation.",
+          "Subah-Shaam Briefing: 'Good Morning' par aaj ke tasks aur zaroori alerts; 'Good Night' par din bhar ke kharch ka summary."
         ],
-        example: 'Bolo: "Good Night" — Panda din bhar ka total kharch, pending payments aur kal ke reminders summarize kar degi.'
+        example: 'Subah sirf bolo "Good Morning" — Panda 30 seconds mein aapke saare urgent messages, payments aur tasks bata degi.'
       },
       {
         icon: "🛡️",
-        title: "Zero-Delete Lock & Commercial Stack",
+        title: "100% Safe & Private",
         points: [
-          "100% Hardcoded Zero-Delete Lock: App mein storage delete permission nahi; har tap function mein delete/uninstall/format/clear data code-level blocked.",
-          "Android System Settings Lock: Voice ya AI command kabhi phone ki System Settings modify nahi kar sakti.",
-          "Secret GPS & Battery Rescue: Silent phone par secret SMS se loud ring + live Google Maps link + low-battery VIP alert.",
-          "BYOK Free Gemini API Keys (zero compulsory monthly API cost) + Firebase licensing & in-app update awareness."
+          "Aapka saara personal data, notes aur VIP preferences sirf aapke phone mein local safe rehte hain.",
+          "Built-in Safety Protection: Panda kabhi bhi aapki photos, personal files ya phone ki main settings ko touch nahi karta.",
+          "Bina aapki permission ke koi bhi call ya message galti se nahi bhejta — har zaroori kaam par clear confirmation."
         ],
-        example: 'Galat voice command ya galti se tap hone par bhi phone ka ek bhi photo, file ya app delete hona mathematically impossible hai.'
+        example: 'Agar aap sirf normal baat ya din bhar ki thakaan share kar rahe ho, Panda sirf sunegi — bina kahe koi action trigger nahi karegi.'
       }
     ];
 
@@ -1238,110 +1188,84 @@
       document.body.classList.remove('modal-open');
     }
 
-    /* ===== 3. COMPLETE EVERGREEN SHOWCASE TABS (ZERO HARDCODED COUNTS) ===== */
+    /* ===== 3. CUSTOMER-SAFE SHOWCASE TABS (BENEFITS ONLY — ZERO TECH LEAKS) ===== */
     const showcaseTabs = [
       {
-        label: "🧠 AI Brain",
-        title: "Core AI Brain, Reasoning & Speed",
-        badge: "SSE + Agent Loop",
+        label: "🧠 Smart AI",
+        title: "Smart AI Brain & Instant Replies",
+        badge: "Fast & Smart",
         items: [
-          ["Live Token Streaming (SSE)", "Official Gemini App jaisa instant word-by-word live typing — poora jawab aane ka wait nahi."],
-          ["Fast vs Deep Thinking Router", "Normal chat/SMS ke liye zero-lag Fast Mode; ✨ Deep Research ON par High Thinking auto-activate."],
-          ["Multi-Step Autonomous Agent Loop", "Ek command par step-by-step action run, live result verify aur agla step execute (Contact Search → VIP Match → Call/SMS)."],
-          ["Honest Tool-Result Lock & Intent-First", "Fail/NOT_FOUND par zero fake claims; normal venting par bina permission call/SMS trigger nahi."],
-          ["Multimodal + Live Web Search", "Photos, PDFs, audio, video, docs ek saath analyze + real-time news, gold/stock prices aur weather."],
-          ["0.05s Local Reflex & Auto-Heal Keys", "Common triggers bina internet/API quota ke instant + rate-limit par automatic next healthy key/model shift."]
-        ],
-        pills: []
+          ["Instant Live Replies", "Bina wait kiye turant word-by-word jawab — bilkul smooth aur fast experience."],
+          ["Deep Research Mode", "Jab koi mushkil sawal, business plan ya calculation samajhni ho toh detail mein step-by-step jawab."],
+          ["Photos, PDFs & Documents", "Bill, screenshot, PDF ya voice note bhej kar turant uska saaf summary aur jawab pao."],
+          ["Live Web Updates", "Aaj ka mausam, taja khabrein, aur live market ya gold rates seconds mein check karo."],
+          ["Natural Hinglish & Banglish", "Robotic English nahi — aapki apni rozmarra ki bhasha mein aaram se baat-cheet."]
+        ]
       },
       {
-        label: "🎙️ Holo-Voice",
-        title: "Holo-Voice Live Call & Floating HUD",
-        badge: "Live Audio",
+        label: "🎙️ Live Voice",
+        title: "Live Voice Call & Floating Orb",
+        badge: "Hands-Free",
         items: [
-          ["Real-Time Two-Way Live Voice", "Low-latency WebSocket voice call with live subtitles, VAD aur real-time hands-free tool execution."],
-          ["Kore Natural AI Voice + Local Cache", "High-clarity natural voice playback + local WAV cache taaki repeat audio par API quota bache."],
-          ["Floating Panda Orb & Assist Overlay", "Phone ke kisi bhi app ke upar 1-tap instant access + clean Home-screen-only 🫧 ON/OFF toggle."],
-          ["Smart Bluetooth Announcer", "Earphones par alerts/briefings; phone call par instant mute aur Live band hote hi SCO cleanly release (Maps/music glitch-free)."]
-        ],
-        pills: ["LiveForegroundService", "FloatingBubbleService", "AssistOverlayActivity", "BluetoothAnnouncer"],
-        goldPills: true
+          ["Two-Way Live Voice", "Type karne ka mann na ho toh seedha live baat karo — screen par subtitles ke saath natural replies."],
+          ["Natural Human-Like Voice", "Saaf aur expressive awaaz jo din ke waqt aur aapke mood ke hisaab se baat karti hai."],
+          ["1-Tap Floating Panda Orb", "Instagram, WhatsApp ya koi bhi app chalate hue side se 1 tap mein Panda ko bulao."],
+          ["Bluetooth Earphone Co-Pilot", "Phone jeb mein rakho — zaroori alerts earphones mein suno, aur phone call aate hi Panda khud chup ho jati hai."]
+        ]
       },
       {
         label: "📞 Calls & SMS",
-        title: "Phone, Calls & Smart SMS",
-        badge: "Comms Engine",
+        title: "Smart Calls, VIP & Auto-Replies",
+        badge: "Smart Comms",
         items: [
-          ["VIP Priority Calls & Contact Match", "Direct phone calls with VIP priority aur emoji-safe smart contact matching."],
-          ["Call Logs, SMS Read & Send", "Recent call history & incoming SMS ki instant summary + kisi bhi contact par direct SMS."],
-          ["Auto SMS Reply + Cooldown Safety", "Incoming SMS par context-aware intelligent auto-reply + manual reply cooldown protection."],
-          ["Auto-Expiring Owner Status Bridge", '"30 min driving/meeting mein hoon" bolte hi temporary status — callers ko auto-info, time khatam hote hi auto-clear.'],
-          ["App Notification Keyword Search", "WhatsApp, Bank aur saare apps ke notifications keyword se turant search karna."]
-        ],
-        pills: ["CALL", "SEARCH_CONTACT", "CALL_LOG", "READ_SMS", "SEND_SMS", "SET_STATUS", "SEARCH_NOTIFS"]
+          ["VIP Family & Partner Priority", "Maa, Partner, Family ya Boss ke liye alag tone, nickname aur special priority rules."],
+          ["Driving & Meeting Auto-Reply", '"30 min busy hoon" bolte hi incoming messages ko polite update milta hai aur time pura hote hi normal ho jata hai.'],
+          ["Quick Call & SMS Summary", "Missed calls, recent messages aur zaroori notifications ki summary ek hi command mein."],
+          ["Notification Search", "Bank alerts, delivery updates ya kisi bhi app ka purana notification naam bol kar turant dhoondho."]
+        ]
       },
       {
-        label: "💬 WhatsApp",
-        title: "WhatsApp & Screen Autopilot",
+        label: "💬 Apps & Media",
+        title: "WhatsApp, YouTube & Daily Apps",
         badge: "Auto-Pilot",
         items: [
-          ["WhatsApp Send, Read & Call", "Contact chat open karke message send, unread chat read ya direct Voice/Video call (Screen ON & unlocked)."],
-          ["YouTube Auto-Play", "YouTube par search karke automatically first video play karna."],
-          ["Screen Read & Muscle-Memory Tap", "Active app screen read, text type aur target button par ultra-fast smart tap."]
-        ],
-        pills: ["WHATSAPP_SEND", "WHATSAPP_READ", "WHATSAPP_CALL", "YOUTUBE", "READ_SCREEN", "CLICK_TEXT"]
+          ["Hands-Free WhatsApp", "Awaaz se WhatsApp message bhejna, unread messages sunna aur voice ya video call lagana."],
+          ["YouTube Auto-Play", "Koi bhi gaana, bhajan ya video ka naam bolo — YouTube khul kar apne aap play ho jayega."],
+          ["Instant App Launcher", "Phone mein installed koi bhi app bina dhoondhe sirf naam bol kar open karo."]
+        ]
       },
       {
-        label: "📱 Hardware",
-        title: "Hardware & Device Controls",
-        badge: "Device OS",
+        label: "📱 Phone Control",
+        title: "Everyday Phone Controls",
+        badge: "1-Command",
         items: [
-          ["Battery, Live GPS & Weather", "Live battery %, charging alerts, live GPS location aur kisi bhi shehar ka mausam."],
-          ["App Launcher & Flashlight", "Phone mein installed koi bhi app voice se open + instant flashlight control."],
-          ["Exact Volume & Media Control", "Media, Ring, Alarm ya All volume exact 0–100% + Play, Pause, Next, Previous control."],
-          ["Smart Clipboard Reader", "Copied text ko turant read karke summarize ya process karna."]
-        ],
-        pills: ["BATTERY", "LOCATION", "CHECK_WEATHER", "OPEN_APP", "TORCH_ON", "TORCH_OFF", "SET_VOLUME", "MEDIA_CONTROL", "READ_CLIPBOARD"]
+          ["Battery & Weather Updates", "Live battery status, low-battery alert aur kisi bhi shehar ka mausam turant jaano."],
+          ["Flashlight & Exact Volume", "Awaaz se torch on/off karna aur media, ring ya alarm volume exact set karna."],
+          ["Music & Media Control", "Bina phone chhue gaana Play, Pause, Next ya Previous karna."],
+          ["Smart Clipboard Helper", "Copy kiye hue lambe text ko turant padhwa kar chhote points mein samajhna."]
+        ]
       },
       {
-        label: "💼 Finance",
-        title: "Secretary, Finance & Tasks",
-        badge: "Productivity",
+        label: "💼 Finance & Tasks",
+        title: "Personal Secretary & Expense Tracker",
+        badge: "Daily Organizer",
         items: [
-          ["UPI/Bank Expense & Payment Scheduler", "Daily kharch log, bank/UPI debit-credit tracking, cashflow report aur EMI/client payment dates."],
-          ["Safe Reminder Manager", "Timed reminders set/list/delete — multiple match par bulk-delete block karke exact confirmation."],
-          ["24-Hr Alarms & Emergency Siren", "Wake-up/scheduled alarms + emergency ke liye instant full-volume loud siren."],
-          ["Tasks & Executive Briefings", "Good Morning (VIP/tasks/payments) & Good Night (daily financial wrap-up) briefings."]
-        ],
-        pills: ["LOG_EXPENSE", "EXPENSE_REPORT", "SCHEDULE_PAYMENT", "ADD_REMINDER", "LIST_REMINDERS", "DELETE_REMINDER", "SET_ALARM", "ALARM", "ADD_TASK", "TASK_REPORT", "CLEAR_TASKS"]
+          ["Daily Expense & UPI Tracker", "Roz ka kharch aur len-den bol kar note karwao aur kabhi bhi apni cashflow report dekho."],
+          ["Bill & Payment Reminders", "Upcoming bills, EMI ya client payments ki date save karo taaki kabhi late na ho."],
+          ["Smart Alarms & Tasks", "Subah ke alarms, daily to-do list aur safe reminders — har zaroori kaam waqt par yaad rahega."],
+          ["Morning & Night Briefings", "Subah din bhar ka plan aur raat ko poore din ke kharch aur pending kaam ka quick summary."]
+        ]
       },
       {
-        label: "🧬 Memory",
-        title: "Long-Term Memory & Self-Learning",
-        badge: "Adaptive AI",
+        label: "🧬 Memory & Safety",
+        title: "Personal Memory & 100% Privacy",
+        badge: "Trusted & Safe",
         items: [
-          ["Permanent Memory & Clean Forget", "Important facts, preferences aur personal details yaad rakhna aur outdated facts hatana."],
-          ["Special Dates Tracker", "Birthdays, anniversaries aur important dates save karke waqt par yaad dilana."],
-          ["Self-Learning Rules & Mood Engine", "User feedback se tone, Hinglish/Banglish style aur behavior rules continuously improve karna."]
-        ],
-        pills: ["REMEMBER", "FORGET_MEMORY", "SAVE_DATE", "LEARN_RULE"]
-      },
-      {
-        label: "🛡️ Architecture",
-        title: "Native Kotlin System Architecture",
-        badge: "100% Native",
-        items: [
-          ["Core Engine", "UI controller, streaming Gemini brain aur local encrypted preferences/keys."],
-          ["Live Voice & HUD", "2-way WebSocket voice service, Floating Orb, Assist Overlay aur Maps-safe Bluetooth router."],
-          ["OS Automation & Receivers", "Autonomous Action Bridge, Zero-Delete Accessibility Service, Notifications, SMS/Call/Battery/Reminder/Update receivers."]
-        ],
-        pills: [
-          "MainActivity", "GeminiEngine", "ConfigManager",
-          "LiveForegroundService", "FloatingBubbleService", "AssistOverlayActivity", "BluetoothAnnouncer",
-          "PhoneActionBridge", "PandaAccessibilityService", "PandaNotificationService",
-          "SmsReceiver", "CallReceiver", "BatteryReceiver", "ReminderReceiver", "PackageUpdateReceiver"
-        ],
-        goldPills: true
+          ["Personal Memory & Dates", "Aapki pasand, zaroori baatein, birthdays aur anniversaries hamesha yaad rakhta hai."],
+          ["Learns Your Style", "Aap jaisa baat karna pasand karte ho, Panda dheere-dheere aapke hisaab se aur smart hoti jati hai."],
+          ["Smart Double-Check", "Koi bhi zaroori reminder hatane ya action lene se pehle confirm poochta hai taaki galti na ho."],
+          ["100% Local Data Safety", "Aapki personal baatein, VIP list aur files sirf aapke phone mein safe rehti hain."]
+        ]
       }
     ];
 
@@ -1377,18 +1301,6 @@
         li.innerHTML = '<b>' + head + '</b>' + desc;
         ul.appendChild(li);
       });
-
-      if (tab.pills && tab.pills.length) {
-        const li = document.createElement('li');
-        li.className = 'tool-item';
-        li.style.borderLeftColor = tab.goldPills ? '#facc15' : '#38bdf8';
-        const pillClass = tab.goldPills ? 't-pill gold' : 't-pill';
-        li.innerHTML = '<b>' + (tab.goldPills ? 'Native Kotlin Modules' : 'Built-In Action Tools') + '</b>' +
-          '<div class="tag-cloud">' +
-          tab.pills.map(p => '<span class="' + pillClass + '">' + p + '</span>').join('') +
-          '</div>';
-        ul.appendChild(li);
-      }
     }
 
     function selectTab(i, btnEl) {
@@ -1424,10 +1336,7 @@
     }
 
     /* =========================================================================
-       4. BUTTERY-SMOOTH 60FPS PRECISION WORKER ENGINE (ZERO LAYOUT THRASHING)
-       - Batch-reads ALL element coordinates ONCE before animation (zero reflows)
-       - Silky Quintic Ease-Out glides & cross-fades (zero cut-cut pop-in)
-       - Every cursor performs a real task & parks stably when finished
+       4. BUTTERY-SMOOTH 60FPS PRECISION WORKER ENGINE
        ========================================================================= */
     const WorkerSwarm = (() => {
       const canvas = document.getElementById("workerCanvas");
@@ -1454,13 +1363,11 @@
       let doneJobs = 0;
       let idleCleanTimer = 0;
 
-      // Ultra-smooth curves (no sudden acceleration or harsh stops)
       const easeInOutQuart = t => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
       const easeOutQuint = t => 1 - Math.pow(1 - t, 5);
       const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
 
       function measureElement(el) {
-        // Temporarily ensure no transform skews measurement
         const prev = el.style.transform;
         if (prev) el.style.transform = "";
         const r = el.getBoundingClientRect();
@@ -1602,7 +1509,6 @@
         });
       }
 
-      /* Scroll-Safe Viewport Checker (Uses Cached Doc Rects -> Zero Reflow) */
       function checkScroll() {
         curScrollX = window.scrollX;
         curScrollY = window.scrollY;
@@ -1736,7 +1642,6 @@
 
       function step(ts) {
         if (!lastTs) lastTs = ts;
-        // Clamp delta so even a slow frame never jumps harshly
         const dt = Math.min(0.033, Math.max(0.004, (ts - lastTs) / 1000));
         lastTs = ts;
 
@@ -1746,7 +1651,6 @@
 
         const hasWork = Array.from(jobs.values()).some(j => j.stage === "active" || j.stage === "queued");
 
-        // Subtle red left alignment rail while actively constructing
         if (hasWork) {
           const lx = cardLeftEdge - curScrollX;
           ctx.save();
@@ -1759,7 +1663,6 @@
           ctx.restore();
         }
 
-        // Smooth fading alignment snap guides
         for (let i = snapLines.length - 1; i >= 0; i--) {
           const sl = snapLines[i];
           sl.life -= dt;
@@ -1784,7 +1687,6 @@
           ctx.restore();
         }
 
-        // Process Active Worker Jobs (PURE MATH — ZERO getBoundingClientRect!)
         jobs.forEach(job => {
           if (job.stage !== "active" || !job.worker) return;
           const w = job.worker;
@@ -1838,7 +1740,6 @@
               w.x = vx + curOx + grabX;
               w.y = vy + curOy + grabY;
 
-              // Subtle destination guide + selection corners that fade cleanly as element lands
               const guideAlpha = (1 - e) * 0.7;
               if (guideAlpha > 0.03) {
                 ctx.save();
@@ -1929,7 +1830,6 @@
               w.x = vx + cw;
               w.y = vy + ch;
 
-              // Smooth cross-fade reveal inside the drawn frame (eliminates harsh cut-in!)
               const fade = Math.max(0, Math.min(1, (job.t - 0.35) / 0.65));
               el.style.opacity = fade.toFixed(3);
               el.style.transform = `scale(${(0.98 + 0.02 * fade).toFixed(4)})`;
@@ -1958,12 +1858,11 @@
           }
         });
 
-        // Status HUD & Silky Fade Out When Done
         if (!hasWork) {
           idleCleanTimer += dt;
           if (statusEl) {
             statusEl.classList.remove("building");
-            statusEl.innerHTML = '<span class="dot"></span> LIVE OS';
+            statusEl.innerHTML = '<span class="dot"></span> LIVE READY';
           }
           if (idleCleanTimer > 0.32) {
             workers.forEach(w => {
@@ -1976,11 +1875,10 @@
           if (statusEl) {
             const pct = totalJobs > 0 ? Math.min(99, Math.round((doneJobs / totalJobs) * 100)) : 50;
             statusEl.classList.add("building");
-            statusEl.innerHTML = `<span class="dot"></span> BUILDING • ${pct}%`;
+            statusEl.innerHTML = `<span class="dot"></span> LOADING • ${pct}%`;
           }
         }
 
-        // Draw Click Ripples
         for (let i = clicks.length - 1; i >= 0; i--) {
           const c = clicks[i];
           c.r += dt * 42;
@@ -1996,7 +1894,6 @@
           ctx.restore();
         }
 
-        // Smooth Alpha Blending & Click-Dip on Pointers
         for (const w of workers) {
           const alphaSpeed = w.targetAlpha > w.alpha ? 6.5 : 3.2;
           w.alpha += (w.targetAlpha - w.alpha) * Math.min(1, dt * alphaSpeed);
@@ -2014,7 +1911,6 @@
           }
         }
 
-        // Sleep loop completely once idle (0% battery/CPU)
         const anyVisible = workers.some(w => w.alpha > 0.02);
         if (!hasWork && !anyVisible && clicks.length === 0 && snapLines.length === 0) {
           ctx.clearRect(0, 0, vw, vh);
@@ -2050,7 +1946,6 @@
 
         if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
 
-        // STEP 1: Restore & Batch-Measure ALL elements in ONE layout pass (Zero Thrashing)
         const nodes = Array.from(document.querySelectorAll("[data-job]"));
         nodes.forEach(el => {
           el.classList.remove("wk-hidden", "wk-active", "wk-done");
@@ -2071,7 +1966,6 @@
           doc: measureElement(el)
         }));
 
-        // STEP 2: Arm & Hide in ONE write pass
         measured.forEach(({ el, doc }) => {
           const topV = doc.y - curScrollY;
           const botV = topV + doc.h;
@@ -2096,7 +1990,6 @@
           if (!document.body.contains(el)) jobs.delete(el);
         });
 
-        // Batch read first, then batch write
         const measured = arr.map((el, idx) => {
           el.setAttribute("data-job", "drag");
           el.setAttribute("data-wave", String(idx));
