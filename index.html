@@ -51,8 +51,8 @@
       100% { transform: scale(1.14); opacity: 0.3; }
     }
 
-    /* ===== 60FPS HARDWARE-ACCELERATED CANVAS SWARM LAYER ===== */
-    #swarmCanvas {
+    /* ===== PRECISION WORKER CANVAS LAYER ===== */
+    #workerCanvas {
       position: fixed;
       inset: 0;
       width: 100vw;
@@ -61,19 +61,24 @@
       z-index: 90;
     }
 
-    /* Elements armed for live canvas construction (GPU-composited clip-path only) */
-    .sw-armed {
+    /* Clean pre-build / active-drag states (Zero layout shift, scroll-safe) */
+    .wk-hidden {
       opacity: 0 !important;
-      clip-path: inset(0 100% 0 0);
-      will-change: clip-path, opacity;
+      visibility: hidden;
     }
-    .sw-sweeping {
-      opacity: 1 !important;
-      will-change: clip-path;
+    .wk-dragging {
+      opacity: 0.94 !important;
+      visibility: visible !important;
+      outline: 1px dashed rgba(56, 189, 248, 0.78) !important;
+      outline-offset: 2px;
+      will-change: transform, opacity;
+      z-index: 5;
     }
-    .sw-locked {
+    .wk-done {
       opacity: 1;
-      clip-path: none;
+      visibility: visible;
+      transform: none;
+      outline: none;
       will-change: auto;
     }
 
@@ -212,6 +217,7 @@
       letter-spacing: 0.8px;
       text-transform: uppercase;
       margin-bottom: 9px;
+      min-height: 15px;
     }
 
     .tagline {
@@ -249,7 +255,7 @@
       margin-top: 2px;
     }
 
-    /* ===== 37-TOOL LIVE PIXEL TELEMETRY MATRIX ===== */
+    /* ===== 37-TOOL LIVE TELEMETRY GRID ===== */
     .matrix-wrap {
       background: rgba(5, 10, 20, 0.86);
       border: 1px solid rgba(148, 163, 184, 0.16);
@@ -279,13 +285,13 @@
     .m-cell {
       height: 7px;
       border-radius: 2px;
-      background: rgba(30, 41, 59, 0.8);
-      transition: background 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
+      background: rgba(30, 41, 59, 0.75);
+      transition: background 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
     }
-    .m-cell.lit-g { background: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, 0.65); }
-    .m-cell.lit-c { background: #38bdf8; box-shadow: 0 0 6px rgba(56, 189, 248, 0.65); }
-    .m-cell.lit-y { background: #facc15; box-shadow: 0 0 6px rgba(250, 204, 21, 0.65); }
-    .m-cell.pop { transform: scale(1.35); }
+    .m-cell.lit-g { background: #22c55e; box-shadow: 0 0 5px rgba(34, 197, 94, 0.55); }
+    .m-cell.lit-c { background: #38bdf8; box-shadow: 0 0 5px rgba(56, 189, 248, 0.55); }
+    .m-cell.lit-y { background: #facc15; box-shadow: 0 0 5px rgba(250, 204, 21, 0.55); }
+    .m-cell.pop { transform: scale(1.25); }
 
     .btn {
       position: relative;
@@ -359,13 +365,12 @@
       border-radius: 15px;
       padding: 11px 12px;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease;
+      transition: border-color 0.18s ease, background 0.18s ease;
       outline: none;
     }
 
     @media (hover: hover) {
       .feat:hover {
-        transform: translateY(-2px);
         border-color: rgba(250, 204, 21, 0.5);
         background: rgba(13, 24, 46, 0.92);
       }
@@ -796,7 +801,7 @@
       letter-spacing: 0.4px;
     }
 
-    /* Feature Detail Modal (Always above Canvas Swarm) */
+    /* Feature Detail Modal (Always above Worker Canvas) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -917,35 +922,35 @@
   <div class="glow-orb orb-1"></div>
   <div class="glow-orb orb-2"></div>
 
-  <!-- 60fps Autonomous Swarm Canvas -->
-  <canvas id="swarmCanvas" aria-hidden="true"></canvas>
+  <!-- 60fps Precision Mouse-Worker Canvas -->
+  <canvas id="workerCanvas" aria-hidden="true"></canvas>
 
   <main class="card" id="mainCard">
     <div class="top-hud">
       <div class="build-status" id="buildStatus"><span class="dot"></span> LIVE OS</div>
-      <button type="button" class="replay-btn" onclick="SwarmEngine.replay()">⚡ Replay Swarm</button>
+      <button type="button" class="replay-btn" onclick="WorkerSwarm.replay()">⚡ Replay Build</button>
     </div>
 
-    <div class="panda-stage" data-swarm="0" data-label="AVATAR_HUD">
+    <div class="panda-stage" data-job="drag" data-wave="0" data-from="left">
       <div class="hud-ring-outer"></div>
       <div class="hud-ring-inner"></div>
       <div class="panda-avatar">🐼</div>
     </div>
 
-    <div class="badge" data-swarm="0" data-label="BUILD_BADGE"><span class="dot"></span> Official Stable Build • <span data-ver>v5.2.8</span></div>
-    <h1 id="heroTitle" data-swarm="1" data-label="TITLE_CORE">PANDA AI</h1>
-    <div class="sub-pill" data-swarm="1" data-label="SUBTITLE">Native Android AI Operating Assistant</div>
-    <p class="tagline" data-swarm="1" data-label="HERO_COPY">Sirf chatbot nahi — tumhara real <b>Android Auto-Pilot</b>. 15 Native Kotlin Modules, 37 AI Action Tools, Live Voice aur <b>Zero-Delete Hardware Lock</b> — 100% Free Gemini API ready.</p>
+    <div class="badge" data-job="drag" data-wave="0" data-from="right"><span class="dot"></span> Official Stable Build • <span data-ver>v5.2.8</span></div>
+    <h1 id="heroTitle" data-job="type" data-wave="1">PANDA AI</h1>
+    <div class="sub-pill" id="heroSub" data-job="type" data-wave="1">Native Android AI Operating Assistant</div>
+    <p class="tagline" data-job="box" data-wave="2">Sirf chatbot nahi — tumhara real <b>Android Auto-Pilot</b>. 15 Native Kotlin Modules, 37 AI Action Tools, Live Voice aur <b>Zero-Delete Hardware Lock</b> — 100% Free Gemini API ready.</p>
 
-    <div class="spec-strip" data-swarm="2" data-label="SPEC_GRID">
-      <div class="spec-pill"><span class="spec-num" data-count="15">15</span><span class="spec-lbl">Kotlin Modules</span></div>
-      <div class="spec-pill"><span class="spec-num" data-count="37">37</span><span class="spec-lbl">AI Action Tools</span></div>
-      <div class="spec-pill"><span class="spec-num">0.05s</span><span class="spec-lbl">Local Reflex</span></div>
-      <div class="spec-pill"><span class="spec-num">100%</span><span class="spec-lbl">Free API Ready</span></div>
+    <div class="spec-strip">
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="left"><span class="spec-num" data-count="15">15</span><span class="spec-lbl">Kotlin Modules</span></div>
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="top"><span class="spec-num" data-count="37">37</span><span class="spec-lbl">AI Action Tools</span></div>
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="bottom"><span class="spec-num">0.05s</span><span class="spec-lbl">Local Reflex</span></div>
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="right"><span class="spec-num">100%</span><span class="spec-lbl">Free API Ready</span></div>
     </div>
 
-    <!-- 37-Tool Live Telemetry Pixel Matrix (Swarm Lights Each Tool Cell) -->
-    <div class="matrix-wrap" id="matrixWrap" data-swarm="2" data-label="TOOL_MATRIX_37">
+    <!-- 37-Tool Live Telemetry Grid (Workers click cell-by-cell like GitHub graph) -->
+    <div class="matrix-wrap" id="matrixWrap" data-job="matrix" data-wave="3">
       <div class="matrix-head">
         <span>37 AI Action Tools • Autonomous Grid</span>
         <span id="matrixCount">37/37 ACTIVE</span>
@@ -954,52 +959,52 @@
     </div>
 
     <!-- First-Screen Quick Download Button -->
-    <a class="btn btn-top" data-apk href="./PandaAI-v5.2.8.apk" download data-swarm="2" data-label="PRIMARY_CTA">
+    <a class="btn btn-top" data-apk href="./PandaAI-v5.2.8.apk" download data-job="drag" data-wave="3" data-from="bottom">
       ⬇️ Download Panda AI <span data-ver>v5.2.8</span> (<span data-size>3.02 MB</span>)
     </a>
 
-    <div class="section-hint" data-swarm="3" data-label="SECTION_HDR">
+    <div class="section-hint" data-job="box" data-wave="4">
       <span>Top 6 Core Systems</span>
       <span>Tap card for details ↗</span>
     </div>
 
     <section class="features">
-      <div class="feat" role="button" tabindex="0" onclick="openFeature(0)" data-swarm="3" data-label="MOD_BRAIN">
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(0)" data-job="drag" data-wave="4" data-from="left">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">🧠</span>
         <div class="feat-title">SSE Brain &amp; 4-Step Loop</div>
         <div class="feat-desc">Instant word-by-word typing, Fast/Deep Thinking router aur 0.05s offline reflex.</div>
       </div>
 
-      <div class="feat" role="button" tabindex="0" onclick="openFeature(1)" data-swarm="3" data-label="MOD_VOICE">
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(1)" data-job="drag" data-wave="4" data-from="right">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">🎙️</span>
         <div class="feat-title">Holo-Voice &amp; Floating Orb</div>
         <div class="feat-desc">Two-way live voice call, Kore 4-hr voice cache aur Maps-safe Bluetooth Co-Pilot.</div>
       </div>
 
-      <div class="feat" role="button" tabindex="0" onclick="openFeature(2)" data-swarm="4" data-label="MOD_PILOT">
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(2)" data-job="drag" data-wave="5" data-from="left">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">⚡</span>
         <div class="feat-title">WhatsApp &amp; Screen Pilot</div>
         <div class="feat-desc">WhatsApp send/read/call, YouTube auto-play aur 0.3s muscle-memory screen tap.</div>
       </div>
 
-      <div class="feat" role="button" tabindex="0" onclick="openFeature(3)" data-swarm="4" data-label="MOD_VIP_SMS">
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(3)" data-job="drag" data-wave="5" data-from="right">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">📞</span>
         <div class="feat-title">Calls, VIP &amp; Auto-SMS</div>
         <div class="feat-desc">Smart VIP calls, auto-SMS reply cooldown aur auto-expiring driving/meeting status.</div>
       </div>
 
-      <div class="feat" role="button" tabindex="0" onclick="openFeature(4)" data-swarm="5" data-label="MOD_FINANCE">
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(4)" data-job="drag" data-wave="6" data-from="left">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">💼</span>
         <div class="feat-title">Finance &amp; Daily Secretary</div>
         <div class="feat-desc">UPI/Bank expense tracker, EMI scheduler, safe reminder delete &amp; 30s briefings.</div>
       </div>
 
-      <div class="feat" role="button" tabindex="0" onclick="openFeature(5)" data-swarm="5" data-label="MOD_LOCK">
+      <div class="feat" role="button" tabindex="0" onclick="openFeature(5)" data-job="drag" data-wave="6" data-from="right">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">🛡️</span>
         <div class="feat-title">100% Zero-Delete Lock</div>
@@ -1008,7 +1013,7 @@
     </section>
 
     <!-- MORE BUTTON: Complete A-to-Z Showcase in Clean Swipeable Tabs -->
-    <button type="button" class="more-btn" id="moreBtn" aria-expanded="false" onclick="toggleMore()" data-swarm="6" data-label="SHOWCASE_BTN">
+    <button type="button" class="more-btn" id="moreBtn" aria-expanded="false" onclick="toggleMore()" data-job="drag" data-wave="7" data-from="bottom">
       ✨ More Features — Explore All 37 Tools &amp; 15 Modules (A-to-Z) ▾
     </button>
 
@@ -1036,7 +1041,7 @@
     </section>
 
     <!-- Live SSE Typing Preview -->
-    <div class="demo-box" data-swarm="6" data-label="LIVE_SSE_DEMO">
+    <div class="demo-box" data-job="box" data-wave="7">
       <div class="demo-label">
         <span>⚡ Live SSE Command Preview</span>
         <span class="preview-tag">TAP TO STREAM</span>
@@ -1053,7 +1058,7 @@
       </div>
     </div>
 
-    <div class="meta" data-swarm="7" data-label="BUILD_META">
+    <div class="meta" data-job="drag" data-wave="8" data-from="left">
       <div class="meta-item">
         <span class="meta-label">Version</span>
         <span class="meta-val" data-ver>v5.2.8</span>
@@ -1068,13 +1073,13 @@
       </div>
     </div>
 
-    <a class="btn" data-apk href="./PandaAI-v5.2.8.apk" download data-swarm="7" data-label="BOTTOM_CTA">
+    <a class="btn" data-apk href="./PandaAI-v5.2.8.apk" download data-job="drag" data-wave="8" data-from="right">
       ⬇️ Download Panda AI <span data-ver>v5.2.8</span>
     </a>
 
-    <div class="update-pill" data-swarm="8" data-label="SAFE_UPDATE">🔒 Safe Direct Update — Purana data, VIP rules &amp; Zero-Delete Lock safe rahenge</div>
+    <div class="update-pill" data-job="drag" data-wave="9" data-from="bottom">🔒 Safe Direct Update — Purana data, VIP rules &amp; Zero-Delete Lock safe rahenge</div>
 
-    <div class="steps-box" data-swarm="8" data-label="QUICK_SETUP">
+    <div class="steps-box" data-job="box" data-wave="9">
       <div class="steps-title">30-Second Quick Setup</div>
       <div class="steps-grid">
         <div class="step">
@@ -1093,11 +1098,11 @@
       <p class="note">Install ke time browser warning de toh <b>Allow from this source</b> on karein. Play Protect popup par <b>More details → Install anyway</b> tap karein.</p>
     </div>
 
-    <a class="tg-btn" data-tg href="https://t.me/PandaAI_Official_DEEP?text=Hi%2C%20mujhe%20Panda%20AI%20v5.2.8%20setup%20ya%20Pro%20plan%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" data-swarm="9" data-label="TELEGRAM_LINK">
+    <a class="tg-btn" data-tg href="https://t.me/PandaAI_Official_DEEP?text=Hi%2C%20mujhe%20Panda%20AI%20v5.2.8%20setup%20ya%20Pro%20plan%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" data-job="drag" data-wave="10" data-from="bottom">
       ✈️ Need Setup Help or Pro Plan? Message on Telegram
     </a>
 
-    <div class="brand-footer" data-swarm="9" data-label="FOOTER">🐼 PANDA AI <span data-ver>v5.2.8</span> • 15 Native Kotlin Modules • Official Distribution</div>
+    <div class="brand-footer" data-job="type" data-wave="10">🐼 PANDA AI v5.2.8 • 15 Native Kotlin Modules • Official Distribution</div>
   </main>
 
   <!-- Feature Details Bottom Sheet Modal -->
@@ -1142,6 +1147,10 @@
       document.querySelectorAll("[data-tg]").forEach(el => {
         el.setAttribute("href", "https://t.me/" + APP_CONFIG.telegramUser + "?text=" + tgText);
       });
+      const footer = document.querySelector(".brand-footer");
+      if (footer) {
+        footer.textContent = "🐼 PANDA AI " + vTag + " • 15 Native Kotlin Modules • Official Distribution";
+      }
     }
 
     /* ===== 1. 37-TOOL MATRIX SETUP ===== */
@@ -1151,17 +1160,17 @@
       grid.innerHTML = "";
       matrixCells.length = 0;
       const palette = ["lit-g", "lit-c", "lit-y", "lit-g", "lit-c"];
-      // 37 AI Tools + 1 Master Lock Cell = 38 (2 exact symmetrical rows of 19)
       for (let i = 0; i < 38; i++) {
         const cell = document.createElement("div");
-        cell.className = "m-cell " + (i === 37 ? "lit-y" : palette[i % palette.length]);
-        cell.dataset.litClass = i === 37 ? "lit-y" : palette[i % palette.length];
+        const litClass = i === 37 ? "lit-y" : palette[i % palette.length];
+        cell.className = "m-cell " + litClass;
+        cell.dataset.litClass = litClass;
         grid.appendChild(cell);
         matrixCells.push(cell);
       }
     }
 
-    /* ===== 2. LIVE SSE DEMO STREAMING (WITH BLINKING CURSOR) ===== */
+    /* ===== 2. LIVE SSE DEMO STREAMING ===== */
     const demos = [
       {
         tag: "🚗 SET_STATUS • Auto-Expires in 30m",
@@ -1454,7 +1463,7 @@
       });
       if (btnEl) btnEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       renderTabContent();
-      SwarmEngine.injectElements(document.querySelectorAll('#catList .tool-item'), true);
+      WorkerSwarm.buildList(document.querySelectorAll('#catList .tool-item'));
     }
 
     function toggleMore() {
@@ -1470,48 +1479,48 @@
         initTabs();
         setTimeout(() => {
           drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          SwarmEngine.refreshDocRects();
-          SwarmEngine.injectElements(document.querySelectorAll('#catList .tool-item'), true);
+          WorkerSwarm.buildList(document.querySelectorAll('#catList .tool-item'));
+          WorkerSwarm.checkScroll();
         }, 70);
       } else {
-        setTimeout(() => SwarmEngine.refreshDocRects(), 60);
+        setTimeout(() => WorkerSwarm.checkScroll(), 60);
       }
     }
 
-    /* =====================================================================
-       5. 60FPS AUTONOMOUS MULTI-AGENT CANVAS SWARM ENGINE (ZERO DOM LAG)
-       - 20 physics-steered tiny pointers with curved trails
-       - 3-Stage Construction: Wireframe Drag -> Skeleton Bars -> Clip Sweep
-       - Viewport-Aware: Builds visible hero smoothly (~4.8s), then wakes
-         autonomously as user scrolls down or switches showcase tabs
-       ===================================================================== */
-    const SwarmEngine = (() => {
-      const canvas = document.getElementById("swarmCanvas");
+    /* =========================================================================
+       5. PRECISION MOUSE-WORKER ENGINE (100% PURPOSEFUL — ZERO RANDOM FLOATING)
+       - Every visible arrow is actively clicking, dragging a real DOM piece,
+         typing real text at the caret, or clicking cells in the 37-tool grid.
+       - Idle arrows NEVER orbit in mid-air: they stay completely stable where
+         they last clicked, then pick the next real job or exit cleanly.
+       ========================================================================= */
+    const WorkerSwarm = (() => {
+      const canvas = document.getElementById("workerCanvas");
       const ctx = canvas.getContext("2d", { alpha: true });
       const statusEl = document.getElementById("buildStatus");
 
-      const ACCENTS = ["#38bdf8", "#facc15", "#4ade80", "#f43f5e", "#a78bfa", "#e2e8f0"];
-      const AGENT_COUNT = 20;
-
+      const WORKER_COUNT = 8;
       let vw = window.innerWidth;
       let vh = window.innerHeight;
       let dpr = 1;
       let rafId = null;
       let lastTs = 0;
       let running = false;
-      let exiting = false;
-      let exitTimer = 0;
+      let watchTimer = null;
 
-      const agents = [];
-      const tasks = new Map();       // DOM Element -> Task object
-      const ripples = [];            // Micro click ripples on canvas
-      let matrixPendingCells = [];   // Individual cells of 37-tool matrix
+      const workers = [];
+      const jobs = new Map();        // Element -> Job
+      const clicks = [];             // Crisp click-rings
+      const snapLines = [];          // Temporary red/cyan alignment snap lines
+      let matrixQueue = [];          // 38 matrix cells in clean left-to-right order
       let matrixActive = false;
-      let observer = null;
-      let titleTimer = null;
-      let countTimers = [];
-      let totalArmed = 0;
-      let totalCompleted = 0;
+      let matrixDoneCount = 0;
+      let totalJobs = 0;
+      let doneJobs = 0;
+      let idleCleanTimer = 0;
+
+      const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const easeOut = t => 1 - Math.pow(1 - t, 3);
 
       function resize() {
         vw = window.innerWidth;
@@ -1520,366 +1529,310 @@
         canvas.width = Math.round(vw * dpr);
         canvas.height = Math.round(vh * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        refreshDocRects();
+        checkScroll();
       }
 
-      function getDocRect(el) {
+      function createWorkers() {
+        workers.length = 0;
+        for (let i = 0; i < WORKER_COUNT; i++) {
+          const sx = i % 2 === 0 ? 18 : vw - 22;
+          const sy = 90 + (i * 58) % Math.max(180, vh - 160);
+          workers.push({
+            id: i,
+            x: sx, y: sy,
+            alpha: 0,
+            clickScale: 1,
+            clickTimer: 0,
+            state: "parked",   // parked | job | cell | exit
+            job: null,
+            cellJob: null,
+            moveFromX: sx, moveFromY: sy,
+            moveToX: sx, moveToY: sy,
+            moveT: 1, moveDur: 0.28,
+            restTimer: 0
+          });
+        }
+      }
+
+      function spawnClick(w, x, y, accent) {
+        w.clickTimer = 0.14;
+        clicks.push({ x, y, r: 2, alpha: 0.9, color: accent || "#ffffff" });
+      }
+
+      function spawnSnap(x, y, duration) {
+        snapLines.push({ x, y, life: duration || 0.24, maxLife: duration || 0.24 });
+      }
+
+      function getRestRect(el, curOx, curOy) {
         const r = el.getBoundingClientRect();
         return {
-          x: r.left + window.scrollX,
-          y: r.top + window.scrollY,
+          x: r.left - (curOx || 0),
+          y: r.top - (curOy || 0),
           w: r.width,
           h: r.height
         };
       }
 
-      function refreshDocRects() {
-        tasks.forEach(t => {
-          if (t.stage !== "done") t.doc = getDocRect(t.el);
-        });
+      function getDragStartOffset(fromDir) {
+        const dist = Math.min(82, vw * 0.18);
+        if (fromDir === "left") return { ox: -dist, oy: -10 };
+        if (fromDir === "right") return { ox: dist, oy: -10 };
+        if (fromDir === "top") return { ox: 0, oy: -48 };
+        return { ox: 0, oy: 44 };
       }
 
-      function makeAgents() {
-        agents.length = 0;
-        for (let i = 0; i < AGENT_COUNT; i++) {
-          const edge = i % 4;
-          let sx, sy;
-          if (edge === 0) { sx = Math.random() * vw; sy = -24 - Math.random() * 40; }
-          else if (edge === 1) { sx = vw + 24 + Math.random() * 40; sy = Math.random() * vh; }
-          else if (edge === 2) { sx = Math.random() * vw; sy = vh + 24 + Math.random() * 40; }
-          else { sx = -24 - Math.random() * 40; sy = Math.random() * vh; }
-
-          agents.push({
-            id: i,
-            x: sx, y: sy,
-            vx: 0, vy: 0,
-            tx: sx, ty: sy,
-            color: ACCENTS[i % ACCENTS.length],
-            trail: [],
-            alpha: 0,
-            task: null,
-            role: "idle", // 'lead' | 'helper' | 'matrix' | 'idle'
-            cellTarget: null,
-            seed: Math.random() * Math.PI * 2,
-            speed: 520 + Math.random() * 240
-          });
-        }
-      }
-
-      function wakeAgentsNearViewport() {
-        exiting = false;
-        exitTimer = 0;
-        if (!agents.length) makeAgents();
-        agents.forEach((a, i) => {
-          if (a.alpha < 0.15) {
-            const side = i % 2 === 0 ? -18 : vw + 18;
-            a.x = side;
-            a.y = 40 + Math.random() * Math.max(200, vh - 80);
-            a.vx = 0;
-            a.vy = 0;
-            a.trail.length = 0;
-          }
-        });
-      }
-
-      function createTask(el, fastMini) {
-        const prio = parseInt(el.getAttribute("data-swarm") || "0", 10);
-        const doc = getDocRect(el);
-        const rows = Math.max(1, Math.min(4, Math.floor((doc.h - 14) / 17)));
-        const skelWidths = [];
-        for (let r = 0; r < rows; r++) {
-          skelWidths.push(r === 0 ? 0.52 + Math.random() * 0.2 : 0.68 + Math.random() * 0.25);
-        }
-
-        // Unhurried, detailed durations (~4.5-5.2s across above-fold parallel waves)
-        const scale = fastMini ? 0.58 : 1.0;
-        return {
-          el,
-          prio,
-          label: el.getAttribute("data-label") || "UI_NODE",
-          doc,
-          stage: "waiting", // waiting -> queued -> drag -> skeleton -> sweep -> done
-          progress: 0,
-          dragDur: (0.62 + Math.random() * 0.24) * scale,
-          skelDur: (0.44 + Math.random() * 0.20) * scale,
-          sweepDur: (0.68 + Math.random() * 0.26) * scale,
-          skelWidths,
-          lead: null,
-          helpers: [],
-          isMatrix: el.id === "matrixWrap",
-          isTitle: el.id === "heroTitle",
-          isSpec: el.classList.contains("spec-strip"),
-          fastMini
-        };
-      }
-
-      function armElement(el, immediate, fastMini) {
+      function armElement(el, immediate, fast) {
         if (!el) return;
-        el.classList.remove("sw-locked", "sw-sweeping");
-        el.classList.add("sw-armed");
-        el.style.clipPath = "inset(0 100% 0 0)";
-        const task = createTask(el, !!fastMini);
-        if (immediate) task.stage = "queued";
-        tasks.set(el, task);
-        totalArmed++;
+        const type = el.getAttribute("data-job") || "drag";
+        const wave = parseInt(el.getAttribute("data-wave") || "0", 10);
+        const fromDir = el.getAttribute("data-from") || "bottom";
+
+        // Save original plain text for caret-typing elements
+        let fullText = "";
+        if (type === "type") {
+          if (!el.dataset.origText) el.dataset.origText = el.textContent;
+          fullText = el.dataset.origText;
+          el.textContent = "";
+          el.classList.remove("wk-done", "wk-dragging");
+          el.classList.add("wk-hidden");
+        } else {
+          el.classList.remove("wk-done", "wk-dragging");
+          el.classList.add("wk-hidden");
+          el.style.transform = "";
+        }
+
+        const scale = fast ? 0.65 : 1.0;
+        const job = {
+          el,
+          type, // drag | type | box | matrix
+          wave,
+          fromDir,
+          fullText,
+          stage: immediate ? "queued" : "waiting", // waiting | queued | active | done
+          phase: "move", // move -> click -> work -> lock
+          t: 0,
+          worker: null,
+          ox: 0, oy: 0,
+          startOx: 0, startOy: 0,
+          grabFracX: 0.28,
+          grabFracY: 0.34,
+          moveDur: 0.26 * scale,
+          workDur: (type === "type" ? Math.max(0.42, Math.min(0.85, fullText.length * 0.028)) : (type === "box" ? 0.48 : 0.44)) * scale,
+          caretX: 0,
+          caretY: 0,
+          hasCounter: !!el.querySelector("[data-count]")
+        };
+
+        jobs.set(el, job);
+        totalJobs++;
       }
 
-      function lockElementClean(el) {
-        el.classList.remove("sw-armed", "sw-sweeping");
-        el.classList.add("sw-locked");
-        el.style.clipPath = "";
+      function finalizeElement(job) {
+        const el = job.el;
+        el.classList.remove("wk-hidden", "wk-dragging");
+        el.classList.add("wk-done");
+        el.style.transform = "";
+        if (job.type === "type" && job.fullText) {
+          el.textContent = job.fullText;
+        }
+        if (job.hasCounter) {
+          const numEl = el.querySelector("[data-count]");
+          if (numEl) animateSingleCounter(numEl);
+        }
+        job.stage = "done";
+        doneJobs++;
       }
 
-      function spawnRipple(x, y, color) {
-        ripples.push({ x, y, r: 2, maxR: 22, alpha: 0.9, color });
+      function animateSingleCounter(el) {
+        const end = parseInt(el.getAttribute("data-count"), 10);
+        let cur = 0;
+        const id = setInterval(() => {
+          cur = Math.min(end, cur + Math.max(1, Math.ceil((end - cur) * 0.3)));
+          el.textContent = cur;
+          if (cur >= end) clearInterval(id);
+        }, 35);
       }
 
-      function runTitleDecode() {
-        const h1 = document.getElementById("heroTitle");
-        if (!h1) return;
-        const target = "PANDA AI";
-        const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_/";
-        clearInterval(titleTimer);
-        let step = 0;
-        titleTimer = setInterval(() => {
-          step++;
-          const locked = Math.floor(step / 3);
-          let out = "";
-          for (let i = 0; i < target.length; i++) {
-            if (target[i] === " ") out += " ";
-            else if (i < locked) out += target[i];
-            else out += glyphs[(step * 7 + i * 13) % glyphs.length];
-          }
-          h1.textContent = out;
-          if (locked >= target.length) {
-            h1.textContent = target;
-            clearInterval(titleTimer);
-          }
-        }, 42);
-      }
-
-      function runCounters() {
-        countTimers.forEach(t => clearInterval(t));
-        countTimers = [];
-        document.querySelectorAll("[data-count]").forEach(el => {
-          const end = parseInt(el.getAttribute("data-count"), 10);
-          let cur = 0;
-          const id = setInterval(() => {
-            cur = Math.min(end, cur + Math.max(1, Math.ceil((end - cur) * 0.25)));
-            el.textContent = cur;
-            if (cur >= end) clearInterval(id);
-          }, 48);
-          countTimers.push(id);
-        });
-      }
-
-      function triggerMatrixSwarm() {
+      function startMatrixCellClicks() {
         matrixActive = true;
-        matrixPendingCells = [];
+        matrixDoneCount = 0;
+        matrixQueue = [];
         const counter = document.getElementById("matrixCount");
         if (counter) counter.textContent = "0/37 SYNCING";
+
+        // Split 38 cells across 2 clean rows (left-to-right surgical clicking)
         matrixCells.forEach((cell, idx) => {
           cell.classList.remove("lit-g", "lit-c", "lit-y", "pop");
-          matrixPendingCells.push({ cell, idx, done: false, claimed: false });
+          matrixQueue.push({ cell, idx, claimed: false, done: false });
         });
-        // Shuffle slightly so agents swarm organically across cells instead of robotic 1-2-3
-        for (let i = matrixPendingCells.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * Math.min(i + 1, 7));
-          const swapIdx = Math.max(0, i - j);
-          const tmp = matrixPendingCells[i];
-          matrixPendingCells[i] = matrixPendingCells[swapIdx];
-          matrixPendingCells[swapIdx] = tmp;
+      }
+
+      function updateMatrixText() {
+        const c = document.getElementById("matrixCount");
+        if (c) c.textContent = matrixDoneCount >= 37 ? "37/37 ACTIVE" : (matrixDoneCount + "/37 SYNCING");
+      }
+
+      /* Bulletproof Scroll Check — Zero Blank Bottom Page */
+      function checkScroll() {
+        let woke = false;
+        let hasWaiting = false;
+
+        jobs.forEach(job => {
+          if (job.stage !== "waiting") return;
+          const r = job.el.getBoundingClientRect();
+          if (r.width === 0 && r.height === 0) {
+            hasWaiting = true;
+            return;
+          }
+
+          if (r.bottom < -40) {
+            finalizeElement(job);
+          } else if (r.top < vh + 120) {
+            job.stage = "queued";
+            woke = true;
+          } else {
+            hasWaiting = true;
+          }
+        });
+
+        if (woke) {
+          idleCleanTimer = 0;
+          wakeWorkersForScroll();
+          ensureLoop();
+        }
+
+        if (!hasWaiting && watchTimer) {
+          clearInterval(watchTimer);
+          watchTimer = null;
         }
       }
 
-      function updateMatrixCounter() {
-        const doneCount = Math.min(37, matrixPendingCells.filter(c => c.done).length);
-        const counter = document.getElementById("matrixCount");
-        if (counter) {
-          counter.textContent = doneCount >= 37 ? "37/37 ACTIVE" : (doneCount + "/37 SYNCING");
-        }
+      function wakeWorkersForScroll() {
+        if (!workers.length) createWorkers();
+        workers.forEach((w, i) => {
+          if (w.state === "exit" || w.alpha < 0.1) {
+            w.state = "parked";
+            w.x = i % 2 === 0 ? 12 : vw - 16;
+            w.y = Math.min(vh - 60, Math.max(80, vh * 0.55 + (i - 3) * 32));
+            w.restTimer = 0;
+          }
+        });
       }
 
-      function isInViewport(doc) {
-        const sy = window.scrollY;
-        return (doc.y + doc.h > sy - 40) && (doc.y < sy + vh + 40);
-      }
-
-      function assignAutonomousWork() {
-        const activeTasks = [];
-        const queuedTasks = [];
-
-        tasks.forEach(t => {
-          if (t.stage === "drag" || t.stage === "skeleton" || t.stage === "sweep") activeTasks.push(t);
-          else if (t.stage === "queued") queuedTasks.push(t);
+      function dispatchJobs() {
+        const activeJobs = [];
+        const queuedJobs = [];
+        jobs.forEach(j => {
+          if (j.stage === "active") activeJobs.push(j);
+          else if (j.stage === "queued") queuedJobs.push(j);
         });
 
-        // Sort queued tasks by priority wave + tiny organic randomness so agents feel alive
-        queuedTasks.sort((a, b) => (a.prio - b.prio) || ((a.doc.y - b.doc.y) * 0.01));
+        queuedJobs.sort((a, b) => a.wave - b.wave);
 
-        // Allow up to 4 parallel builds simultaneously (authentic swarm concurrency!)
-        const MAX_PARALLEL = 4;
-        const lowestPrio = activeTasks.length
-          ? Math.min(...activeTasks.map(t => t.prio))
-          : (queuedTasks.length ? queuedTasks[0].prio : 99);
+        // Max 4 concurrent real UI tasks so user can clearly watch every click & drag
+        const MAX_CONCURRENT = 4;
+        const minWave = activeJobs.length
+          ? Math.min(...activeJobs.map(j => j.wave))
+          : (queuedJobs.length ? queuedJobs[0].wave : 99);
 
-        for (const t of queuedTasks) {
-          if (activeTasks.length >= MAX_PARALLEL) break;
-          if (t.prio > lowestPrio + 1) break; // Keep rough top-down flow while allowing adjacent overlap
+        for (const job of queuedJobs) {
+          if (activeJobs.length >= MAX_CONCURRENT) break;
+          if (job.wave > minWave + 1) break;
 
-          // Find nearest free agent to top-left of task
-          const sx = t.doc.x - window.scrollX;
-          const sy = t.doc.y - window.scrollY;
+          // Pick nearest parked worker
+          const r = job.el.getBoundingClientRect();
           let best = null;
-          let bestDist = Infinity;
-          for (const a of agents) {
-            if (a.role !== "idle") continue;
-            const d = Math.hypot(a.x - sx, a.y - sy);
-            if (d < bestDist) { bestDist = d; best = a; }
+          let bestD = Infinity;
+          for (const w of workers) {
+            if (w.state !== "parked") continue;
+            const d = Math.hypot(w.x - r.left, w.y - r.top);
+            if (d < bestD) { bestD = d; best = w; }
           }
           if (!best) break;
 
-          t.doc = getDocRect(t.el);
-          t.stage = "drag";
-          t.progress = 0;
-          t.lead = best;
-          best.role = "lead";
-          best.task = t;
-          activeTasks.push(t);
+          job.stage = "active";
+          job.phase = "move";
+          job.t = 0;
+          job.worker = best;
 
-          // Assign 1-2 helper agents to assist skeleton & alignment
-          let helpersNeeded = t.doc.w > 220 ? 2 : 1;
-          for (const a of agents) {
-            if (helpersNeeded <= 0) break;
-            if (a.role === "idle") {
-              a.role = "helper";
-              a.task = t;
-              t.helpers.push(a);
-              helpersNeeded--;
-            }
-          }
+          const startOff = getDragStartOffset(job.fromDir);
+          job.startOx = startOff.ox;
+          job.startOy = startOff.oy;
+          job.ox = startOff.ox;
+          job.oy = startOff.oy;
+
+          best.state = "job";
+          best.job = job;
+          best.moveFromX = best.x;
+          best.moveFromY = best.y;
+          best.alpha = 1;
+          activeJobs.push(job);
         }
 
-        // Assign idle agents to swarm-light individual cells of the 37-tool matrix!
+        // Dispatch up to 4 workers to click the 37-tool matrix cells cleanly in row order
         if (matrixActive) {
-          const unclaimed = matrixPendingCells.filter(c => !c.done && !c.claimed);
-          if (unclaimed.length === 0 && matrixPendingCells.every(c => c.done)) {
+          const remaining = matrixQueue.filter(c => !c.done && !c.claimed);
+          if (!remaining.length && matrixQueue.every(c => c.done)) {
             matrixActive = false;
-            updateMatrixCounter();
+            updateMatrixText();
           } else {
-            let matrixWorkers = agents.filter(a => a.role === "matrix").length;
-            for (const a of agents) {
-              if (matrixWorkers >= 7 || !unclaimed.length) break;
-              if (a.role === "idle") {
-                const job = unclaimed.shift();
-                job.claimed = true;
-                a.role = "matrix";
-                a.cellTarget = job;
-                matrixWorkers++;
+            let cellWorkers = workers.filter(w => w.state === "cell").length;
+            for (const w of workers) {
+              if (cellWorkers >= 4 || !remaining.length) break;
+              if (w.state === "parked") {
+                const cj = remaining.shift();
+                cj.claimed = true;
+                w.state = "cell";
+                w.cellJob = cj;
+                w.moveFromX = w.x;
+                w.moveFromY = w.y;
+                w.moveT = 0;
+                w.moveDur = 0.14;
+                w.alpha = 1;
+                cellWorkers++;
               }
             }
           }
         }
       }
 
-      function steerAgent(a, tx, ty, dt, tight) {
-        const dx = tx - a.x;
-        const dy = ty - a.y;
-        const dist = Math.hypot(dx, dy);
-
-        // Organic curved approach when far, laser-sharp precision when close
-        const curveAmp = tight ? 0 : Math.min(28, dist * 0.18);
-        const perpX = dist > 1 ? (-dy / dist) * Math.sin(a.seed + performance.now() * 0.004) * curveAmp : 0;
-        const perpY = dist > 1 ? (dx / dist) * Math.sin(a.seed + performance.now() * 0.004) * curveAmp : 0;
-
-        const targetX = tx + perpX;
-        const targetY = ty + perpY;
-        const k = tight ? 22 : 11;
-        const damp = tight ? 0.72 : 0.80;
-
-        a.vx = (a.vx + (targetX - a.x) * k * dt) * Math.pow(damp, dt * 60);
-        a.vy = (a.vy + (targetY - a.y) * k * dt) * Math.pow(damp, dt * 60);
-
-        const maxV = a.speed * (tight ? 1.5 : 1.0);
-        const mag = Math.hypot(a.vx, a.vy);
-        if (mag > maxV) {
-          a.vx = (a.vx / mag) * maxV;
-          a.vy = (a.vy / mag) * maxV;
-        }
-
-        a.x += a.vx * dt;
-        a.y += a.vy * dt;
-
-        // Maintain short smooth flight trail
-        a.trail.push({ x: a.x, y: a.y });
-        if (a.trail.length > 9) a.trail.shift();
-      }
-
-      function drawPointer(x, y, accent, alpha) {
+      /* Crisp Minimalist White Pointer (Identical to viral Swarm video — ZERO trails/dots) */
+      function drawCursor(x, y, scale, alpha) {
+        if (alpha <= 0.02) return;
         ctx.save();
         ctx.globalAlpha = alpha;
         ctx.translate(x, y);
+        ctx.scale(scale, scale);
 
-        // Crisp minimalist white agent arrow (just like viral Swarm reel)
         ctx.beginPath();
         ctx.moveTo(0, 0);
-        ctx.lineTo(10.5, 6.2);
-        ctx.lineTo(5.6, 7.2);
-        ctx.lineTo(3.4, 11.8);
+        ctx.lineTo(0, 12.2);
+        ctx.lineTo(3.3, 9.4);
+        ctx.lineTo(5.6, 13.6);
+        ctx.lineTo(7.4, 12.6);
+        ctx.lineTo(5.2, 8.4);
+        ctx.lineTo(9.4, 8.2);
         ctx.closePath();
 
         ctx.fillStyle = "#ffffff";
         ctx.fill();
-        ctx.lineWidth = 1.1;
+        ctx.lineWidth = 1.25;
+        ctx.lineJoin = "round";
         ctx.strokeStyle = "#050a14";
         ctx.stroke();
-
-        // Tiny glowing role dot near tail (clean, zero clutter)
-        ctx.beginPath();
-        ctx.arc(8.5, 9.5, 2, 0, Math.PI * 2);
-        ctx.fillStyle = accent;
-        ctx.fill();
-
         ctx.restore();
       }
 
-      function drawCornerHandles(x, y, w, h, alpha) {
+      function drawHandles(x, y, w, h) {
         const s = 4;
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = "#38bdf8";
-        ctx.strokeStyle = "#050a14";
-        ctx.lineWidth = 0.8;
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 1;
         const pts = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]];
         for (const [px, py] of pts) {
           ctx.fillRect(px - s / 2, py - s / 2, s, s);
           ctx.strokeRect(px - s / 2, py - s / 2, s, s);
         }
-        ctx.restore();
-      }
-
-      function drawAlignmentGuides(x, y, w, h, alpha) {
-        ctx.save();
-        ctx.globalAlpha = alpha * 0.55;
-        ctx.lineWidth = 1;
-
-        // Figma-style crisp red vertical margin snap line
-        ctx.strokeStyle = "#f43f5e";
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, vh);
-        ctx.stroke();
-
-        // Cyan horizontal baseline snap line
-        ctx.strokeStyle = "#38bdf8";
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(vw, y);
-        ctx.stroke();
-
-        ctx.setLineDash([]);
-        ctx.restore();
       }
 
       function step(ts) {
@@ -1889,307 +1842,316 @@
 
         ctx.clearRect(0, 0, vw, vh);
 
-        // Keep card left red engineering guideline faintly visible while building
+        // 1. Dispatch real jobs
+        dispatchJobs();
+
+        // Draw subtle red left margin engineering line only while actively constructing
+        const hasWork = Array.from(jobs.values()).some(j => j.stage === "active" || j.stage === "queued") || matrixActive;
         const card = document.getElementById("mainCard");
-        const activeCount = Array.from(tasks.values()).filter(t => t.stage === "drag" || t.stage === "skeleton" || t.stage === "sweep").length;
-        const queuedCount = Array.from(tasks.values()).filter(t => t.stage === "queued").length;
-
-        if (activeCount > 0 || queuedCount > 0 || matrixActive) {
-          exiting = false;
-          exitTimer = 0;
-          assignAutonomousWork();
-
-          if (card) {
-            const cr = card.getBoundingClientRect();
-            ctx.save();
-            ctx.strokeStyle = "rgba(244, 63, 94, 0.22)";
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(cr.left + 18, 0);
-            ctx.lineTo(cr.left + 18, vh);
-            ctx.stroke();
-            ctx.restore();
-          }
-        }
-
-        const sy = window.scrollY;
-        const sx = window.scrollX;
-
-        // 1. Advance & Draw Active Construction Tasks
-        tasks.forEach(t => {
-          if (t.stage === "waiting" || t.stage === "queued" || t.stage === "done") return;
-
-          const vx = t.doc.x - sx;
-          const vy = t.doc.y - sy;
-          const w = t.doc.w;
-          const h = t.doc.h;
-
-          if (t.stage === "drag") {
-            // Wait briefly for lead agent to reach near top-left before dragging out box
-            const lead = t.lead;
-            if (t.progress === 0 && lead && Math.hypot(lead.x - vx, lead.y - vy) > 42) {
-              steerAgent(lead, vx, vy, dt, false);
-              t.helpers.forEach((hAg, hi) => {
-                steerAgent(hAg, vx + w * (0.6 + hi * 0.25), vy + h * 0.3, dt, false);
-              });
-              return;
-            }
-
-            t.progress = Math.min(1, t.progress + dt / t.dragDur);
-            const ease = 1 - Math.pow(1 - t.progress, 2.2);
-            const curW = Math.max(8, w * ease);
-            const curH = Math.max(8, h * ease);
-
-            // Lead agent physically drags bottom-right corner
-            if (lead) steerAgent(lead, vx + curW, vy + curH, dt, true);
-            t.helpers.forEach((hAg, hi) => {
-              const hx = hi === 0 ? vx + curW : vx;
-              const hy = hi === 0 ? vy : vy + curH;
-              steerAgent(hAg, hx, hy, dt, false);
-            });
-
-            // Draw blueprint wireframe box being dragged open
-            drawAlignmentGuides(vx, vy, curW, curH, Math.min(1, t.progress * 1.4));
-            ctx.save();
-            ctx.fillStyle = "rgba(56, 189, 248, 0.055)";
-            ctx.strokeStyle = "rgba(148, 163, 184, 0.58)";
-            ctx.lineWidth = 1;
-            ctx.setLineDash([4, 3]);
-            ctx.fillRect(vx, vy, curW, curH);
-            ctx.strokeRect(vx, vy, curW, curH);
-            ctx.setLineDash([]);
-            drawCornerHandles(vx, vy, curW, curH, 0.9);
-
-            // Live dimension readout tag (W×H px)
-            if (curW > 46) {
-              ctx.font = "600 8.5px ui-monospace, SFMono-Regular, Menlo, monospace";
-              const dimTxt = Math.round(curW) + "×" + Math.round(curH) + "px";
-              const tw = ctx.measureText(dimTxt).width + 8;
-              ctx.fillStyle = "rgba(5, 10, 20, 0.9)";
-              ctx.fillRect(vx + curW - tw, vy - 14, tw, 12);
-              ctx.strokeStyle = "rgba(56, 189, 248, 0.5)";
-              ctx.strokeRect(vx + curW - tw, vy - 14, tw, 12);
-              ctx.fillStyle = "#7dd3fc";
-              ctx.fillText(dimTxt, vx + curW - tw + 4, vy - 5);
-            }
-            ctx.restore();
-
-            if (t.progress >= 1) {
-              t.stage = "skeleton";
-              t.progress = 0;
-              spawnRipple(vx + w, vy + h, "#38bdf8");
-            }
-          } else if (t.stage === "skeleton") {
-            t.progress = Math.min(1, t.progress + dt / t.skelDur);
-            const ease = 1 - Math.pow(1 - t.progress, 2);
-
-            // Crisp wireframe + inner skeleton bars filling left-to-right
-            ctx.save();
-            ctx.fillStyle = "rgba(11, 21, 40, 0.65)";
-            ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
-            ctx.lineWidth = 1;
-            ctx.fillRect(vx, vy, w, h);
-            ctx.strokeRect(vx, vy, w, h);
-            drawCornerHandles(vx, vy, w, h, 0.75);
-
-            const padX = 12;
-            const availW = Math.max(12, w - padX * 2);
-            const rowGap = Math.max(12, Math.min(18, (h - 16) / Math.max(1, t.skelWidths.length)));
-
-            t.skelWidths.forEach((wf, rIdx) => {
-              const rowProg = Math.max(0, Math.min(1, (ease * t.skelWidths.length) - rIdx * 0.65));
-              if (rowProg <= 0) return;
-              const bw = availW * wf * rowProg;
-              const by = vy + 10 + rIdx * rowGap;
-              if (by + 6 < vy + h - 4) {
-                ctx.fillStyle = rIdx === 0 ? "rgba(250, 204, 21, 0.25)" : "rgba(148, 163, 184, 0.22)";
-                ctx.fillRect(vx + padX, by, bw, rIdx === 0 ? 7 : 5);
-              }
-            });
-            ctx.restore();
-
-            // Lead & helper agents zip across skeleton lines
-            if (t.lead) {
-              const lineIdx = Math.min(t.skelWidths.length - 1, Math.floor(ease * t.skelWidths.length));
-              const lx = vx + 12 + (w - 24) * t.skelWidths[lineIdx] * ((ease * t.skelWidths.length) % 1 || 1);
-              const ly = vy + 14 + lineIdx * 15;
-              steerAgent(t.lead, lx, Math.min(vy + h - 6, ly), dt, true);
-            }
-            t.helpers.forEach((hAg, hi) => {
-              const hx = vx + w * (0.2 + ((ease + hi * 0.4) % 0.7));
-              const hy = vy + h * (0.35 + hi * 0.35);
-              steerAgent(hAg, hx, hy, dt, false);
-            });
-
-            if (t.progress >= 1) {
-              t.stage = "sweep";
-              t.progress = 0;
-              t.el.classList.remove("sw-armed");
-              t.el.classList.add("sw-sweeping");
-              if (t.isTitle) runTitleDecode();
-              if (t.isSpec) runCounters();
-              if (t.isMatrix) triggerMatrixSwarm();
-            }
-          } else if (t.stage === "sweep") {
-            t.progress = Math.min(1, t.progress + dt / t.sweepDur);
-            const ease = t.progress < 0.5
-              ? 2 * t.progress * t.progress
-              : 1 - Math.pow(-2 * t.progress + 2, 2) / 2;
-
-            // Real DOM element materializes pixel-by-pixel right behind cursor!
-            const pctRight = Math.max(0, (1 - ease) * 100);
-            t.el.style.clipPath = `inset(0 ${pctRight.toFixed(1)}% 0 0)`;
-
-            const scanX = vx + w * ease;
-
-            // Glowing vertical print-scan beam + remaining ghost frame on right
-            ctx.save();
-            if (pctRight > 1) {
-              ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
-              ctx.lineWidth = 1;
-              ctx.strokeRect(scanX, vy, vx + w - scanX, h);
-
-              const grad = ctx.createLinearGradient(scanX - 16, vy, scanX + 2, vy);
-              grad.addColorStop(0, "rgba(250, 204, 21, 0)");
-              grad.addColorStop(1, "rgba(250, 204, 21, 0.7)");
-              ctx.fillStyle = grad;
-              ctx.fillRect(scanX - 16, vy, 18, h);
-            }
-            ctx.restore();
-
-            if (t.lead) {
-              const zigY = vy + h * (0.25 + 0.5 * Math.abs(Math.sin(t.progress * Math.PI * 2.5)));
-              steerAgent(t.lead, scanX, zigY, dt, true);
-            }
-            t.helpers.forEach((hAg, hi) => {
-              const hy = hi === 0 ? vy + 6 : vy + h - 6;
-              steerAgent(hAg, scanX, hy, dt, false);
-            });
-
-            if (t.progress >= 1) {
-              t.stage = "done";
-              lockElementClean(t.el);
-              totalCompleted++;
-              spawnRipple(vx + w - 8, vy + h * 0.5, "#facc15");
-
-              // Release agents back into autonomous pool immediately
-              if (t.lead) { t.lead.role = "idle"; t.lead.task = null; t.lead = null; }
-              t.helpers.forEach(hAg => { hAg.role = "idle"; hAg.task = null; });
-              t.helpers.length = 0;
-            }
-          }
-        });
-
-        // 2. Advance 37-Tool Matrix Swarm Cells (like viral GitHub grid!)
-        for (const a of agents) {
-          if (a.role === "matrix" && a.cellTarget) {
-            const cr = a.cellTarget.cell.getBoundingClientRect();
-            const cx = cr.left + cr.width * 0.5;
-            const cy = cr.top + cr.height * 0.5;
-            steerAgent(a, cx, cy, dt, true);
-
-            if (Math.hypot(a.x - cx, a.y - cy) < 10) {
-              const job = a.cellTarget;
-              job.done = true;
-              job.cell.classList.add(job.cell.dataset.litClass, "pop");
-              setTimeout(() => job.cell.classList.remove("pop"), 220);
-              spawnRipple(cx, cy, "#4ade80");
-              updateMatrixCounter();
-
-              // Immediately claim next nearest unclaimed matrix cell
-              let nextJob = null;
-              let bestD = Infinity;
-              for (const cand of matrixPendingCells) {
-                if (cand.done || cand.claimed) continue;
-                const r2 = cand.cell.getBoundingClientRect();
-                const d = Math.hypot(a.x - r2.left, a.y - r2.top);
-                if (d < bestD) { bestD = d; nextJob = cand; }
-              }
-              if (nextJob) {
-                nextJob.claimed = true;
-                a.cellTarget = nextJob;
-              } else {
-                a.role = "idle";
-                a.cellTarget = null;
-              }
-            }
-          }
-        }
-
-        // 3. Idle Agents: Either orbit active zone OR exit cleanly when wave finishes
-        const busyNow = Array.from(tasks.values()).some(t => t.stage === "drag" || t.stage === "skeleton" || t.stage === "sweep" || t.stage === "queued") || matrixActive;
-
-        if (!busyNow) {
-          exiting = true;
-          exitTimer += dt;
-          if (statusEl) {
-            statusEl.classList.remove("building");
-            statusEl.innerHTML = '<span class="dot"></span> LIVE OS • 37 TOOLS';
-          }
-        } else if (statusEl) {
-          const pct = totalArmed > 0 ? Math.min(99, Math.round((totalCompleted / totalArmed) * 100)) : 50;
-          statusEl.classList.add("building");
-          statusEl.innerHTML = `<span class="dot"></span> ${AGENT_COUNT} AGENTS • ${pct}%`;
-        }
-
-        const nowSec = ts * 0.001;
-        for (const a of agents) {
-          if (a.role === "idle") {
-            if (exiting) {
-              const outX = a.id % 2 === 0 ? -45 : vw + 45;
-              const outY = a.y - 60;
-              steerAgent(a, outX, outY, dt, false);
-              a.alpha = Math.max(0, a.alpha - dt * 2.2);
-            } else {
-              // Gentle scouting patrol around viewport center while waiting for a slot
-              const px = vw * 0.5 + Math.cos(nowSec * 1.4 + a.seed) * Math.min(180, vw * 0.36);
-              const py = vh * 0.42 + Math.sin(nowSec * 1.7 + a.seed * 1.3) * Math.min(200, vh * 0.3);
-              steerAgent(a, px, py, dt, false);
-              a.alpha = Math.min(0.65, a.alpha + dt * 3);
-            }
-          } else {
-            a.alpha = Math.min(1, a.alpha + dt * 5);
-          }
-
-          // Draw delicate motion trail behind each agent
-          if (a.alpha > 0.04 && a.trail.length > 2) {
-            ctx.save();
-            for (let k = 1; k < a.trail.length; k++) {
-              const ratio = k / a.trail.length;
-              ctx.strokeStyle = a.color;
-              ctx.globalAlpha = ratio * 0.35 * a.alpha;
-              ctx.lineWidth = 1.2 * ratio;
-              ctx.beginPath();
-              ctx.moveTo(a.trail[k - 1].x, a.trail[k - 1].y);
-              ctx.lineTo(a.trail[k].x, a.trail[k].y);
-              ctx.stroke();
-            }
-            ctx.restore();
-            drawPointer(a.x, a.y, a.color, a.alpha);
-          }
-        }
-
-        // 4. Draw Micro Click Ripples
-        for (let i = ripples.length - 1; i >= 0; i--) {
-          const rp = ripples[i];
-          rp.r += dt * 65;
-          rp.alpha -= dt * 2.6;
-          if (rp.alpha <= 0) {
-            ripples.splice(i, 1);
-            continue;
-          }
+        if (hasWork && card) {
+          const cr = card.getBoundingClientRect();
           ctx.save();
-          ctx.strokeStyle = rp.color;
-          ctx.globalAlpha = rp.alpha;
-          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = "rgba(244, 63, 94, 0.24)";
+          ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.moveTo(cr.left + 18, 0);
+          ctx.lineTo(cr.left + 18, vh);
           ctx.stroke();
           ctx.restore();
         }
 
-        // Sleep loop completely once agents have exited (0% idle CPU/battery)
-        if (exiting && exitTimer > 0.85 && ripples.length === 0) {
+        // 2. Draw temporary Figma alignment snap lines
+        for (let i = snapLines.length - 1; i >= 0; i--) {
+          const sl = snapLines[i];
+          sl.life -= dt;
+          if (sl.life <= 0) { snapLines.splice(i, 1); continue; }
+          const a = (sl.life / sl.maxLife) * 0.6;
+          ctx.save();
+          ctx.globalAlpha = a;
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = "#f43f5e";
+          ctx.beginPath();
+          ctx.moveTo(sl.x, 0);
+          ctx.lineTo(sl.x, vh);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#38bdf8";
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(0, sl.y);
+          ctx.lineTo(vw, sl.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+        }
+
+        // 3. Process Active Worker Jobs
+        jobs.forEach(job => {
+          if (job.stage !== "active" || !job.worker) return;
+          const w = job.worker;
+          const el = job.el;
+
+          if (job.type === "drag") {
+            const rest = getRestRect(el, job.phase === "work" ? job.ox : 0, job.phase === "work" ? job.oy : 0);
+            const grabX = rest.w * job.grabFracX;
+            const grabY = rest.h * job.grabFracY;
+            const pickX = rest.x + job.startOx + grabX;
+            const pickY = rest.y + job.startOy + grabY;
+            const dropX = rest.x + grabX;
+            const dropY = rest.y + grabY;
+
+            if (job.phase === "move") {
+              job.t = Math.min(1, job.t + dt / job.moveDur);
+              const e = easeInOut(job.t);
+              w.x = w.moveFromX + (pickX - w.moveFromX) * e;
+              w.y = w.moveFromY + (pickY - w.moveFromY) * e;
+
+              // Show faint destination slot outline while cursor approaches to pick piece
+              ctx.save();
+              ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+              ctx.setLineDash([3, 3]);
+              ctx.lineWidth = 1;
+              ctx.strokeRect(rest.x, rest.y, rest.w, rest.h);
+              ctx.setLineDash([]);
+              ctx.restore();
+
+              if (job.t >= 1) {
+                // Click & grab the actual DOM element!
+                spawnClick(w, pickX, pickY, "#38bdf8");
+                el.classList.remove("wk-hidden");
+                el.classList.add("wk-dragging");
+                el.style.transform = `translate3d(${job.startOx}px, ${job.startOy}px, 0) scale(0.95)`;
+                job.phase = "work";
+                job.t = 0;
+              }
+            } else if (job.phase === "work") {
+              job.t = Math.min(1, job.t + dt / job.workDur);
+              const e = easeInOut(job.t);
+              job.ox = job.startOx * (1 - e);
+              job.oy = job.startOy * (1 - e);
+              const sc = 0.95 + 0.05 * e;
+
+              el.style.transform = `translate3d(${job.ox.toFixed(1)}px, ${job.oy.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+              w.x = rest.x + job.ox + grabX;
+              w.y = rest.y + job.oy + grabY;
+
+              // Crisp blue destination slot + corner handles while dragging into place
+              ctx.save();
+              ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+              ctx.setLineDash([3, 3]);
+              ctx.lineWidth = 1;
+              ctx.strokeRect(rest.x, rest.y, rest.w, rest.h);
+              ctx.setLineDash([]);
+              drawHandles(rest.x + job.ox, rest.y + job.oy, rest.w, rest.h);
+              ctx.restore();
+
+              if (job.t >= 1) {
+                // Click-drop into exact slot!
+                spawnClick(w, dropX, dropY, "#facc15");
+                spawnSnap(rest.x, rest.y, 0.22);
+                finalizeElement(job);
+                w.state = "parked";
+                w.job = null;
+                w.restTimer = 0.14;
+              }
+            }
+          } else if (job.type === "type") {
+            const r = el.getBoundingClientRect();
+            const textStartX = r.left + r.width * 0.14;
+            const textEndX = r.left + r.width * 0.86;
+            const textY = r.top + r.height * 0.55;
+
+            if (job.phase === "move") {
+              job.t = Math.min(1, job.t + dt / job.moveDur);
+              const e = easeInOut(job.t);
+              w.x = w.moveFromX + (textStartX - w.moveFromX) * e;
+              w.y = w.moveFromY + (textY - w.moveFromY) * e;
+              if (job.t >= 1) {
+                spawnClick(w, textStartX, textY, "#ffffff");
+                el.classList.remove("wk-hidden");
+                el.style.opacity = "1";
+                el.style.visibility = "visible";
+                job.phase = "work";
+                job.t = 0;
+              }
+            } else if (job.phase === "work") {
+              job.t = Math.min(1, job.t + dt / job.workDur);
+              const count = Math.max(1, Math.floor(job.t * job.fullText.length));
+              el.textContent = job.fullText.slice(0, count);
+
+              const frac = count / Math.max(1, job.fullText.length);
+              const cx = textStartX + (textEndX - textStartX) * frac;
+              w.x = cx + 4;
+              w.y = textY + 2;
+
+              // Draw crisp blinking text caret right at typing position
+              ctx.save();
+              ctx.fillStyle = "#facc15";
+              ctx.fillRect(cx, r.top + 3, 2, Math.max(12, r.height - 6));
+              ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+              ctx.lineWidth = 1;
+              ctx.strokeRect(r.left, r.top, r.width, r.height);
+              ctx.restore();
+
+              if (job.t >= 1) {
+                spawnClick(w, cx, textY, "#facc15");
+                finalizeElement(job);
+                w.state = "parked";
+                w.job = null;
+                w.restTimer = 0.12;
+              }
+            }
+          } else if (job.type === "box" || job.type === "matrix") {
+            const r = el.getBoundingClientRect();
+            const vx = r.left, vy = r.top, bw = r.width, bh = r.height;
+
+            if (job.phase === "move") {
+              job.t = Math.min(1, job.t + dt / job.moveDur);
+              const e = easeInOut(job.t);
+              w.x = w.moveFromX + (vx - w.moveFromX) * e;
+              w.y = w.moveFromY + (vy - w.moveFromY) * e;
+              if (job.t >= 1) {
+                spawnClick(w, vx, vy, "#38bdf8");
+                job.phase = "work";
+                job.t = 0;
+              }
+            } else if (job.phase === "work") {
+              job.t = Math.min(1, job.t + dt / job.workDur);
+              const e = easeOut(job.t);
+              const cw = Math.max(10, bw * e);
+              const ch = Math.max(10, bh * e);
+
+              // Cursor physically drags bottom-right corner to draw the box
+              w.x = vx + cw;
+              w.y = vy + ch;
+
+              ctx.save();
+              ctx.fillStyle = "rgba(11, 21, 40, 0.55)";
+              ctx.strokeStyle = "rgba(56, 189, 248, 0.75)";
+              ctx.lineWidth = 1;
+              ctx.fillRect(vx, vy, cw, ch);
+              ctx.strokeRect(vx, vy, cw, ch);
+              drawHandles(vx, vy, cw, ch);
+
+              // Crisp WxH dimension pill
+              if (cw > 52) {
+                ctx.font = "600 8.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+                const lbl = Math.round(cw) + "×" + Math.round(ch);
+                const tw = ctx.measureText(lbl).width + 8;
+                ctx.fillStyle = "#0b1528";
+                ctx.fillRect(vx + cw - tw, vy - 14, tw, 12);
+                ctx.strokeStyle = "rgba(56, 189, 248, 0.6)";
+                ctx.strokeRect(vx + cw - tw, vy - 14, tw, 12);
+                ctx.fillStyle = "#7dd3fc";
+                ctx.fillText(lbl, vx + cw - tw + 4, vy - 5);
+              }
+              ctx.restore();
+
+              if (job.t >= 1) {
+                spawnClick(w, vx + bw, vy + bh, "#facc15");
+                spawnSnap(vx, vy, 0.22);
+                finalizeElement(job);
+                if (job.type === "matrix") startMatrixCellClicks();
+                w.state = "parked";
+                w.job = null;
+                w.restTimer = 0.12;
+              }
+            }
+          }
+        });
+
+        // 4. Process 37-Tool Matrix Workers (Surgical Cell-by-Cell Clicking)
+        for (const w of workers) {
+          if (w.state !== "cell" || !w.cellJob) continue;
+          const cr = w.cellJob.cell.getBoundingClientRect();
+          const cx = cr.left + cr.width * 0.5;
+          const cy = cr.top + cr.height * 0.5;
+
+          w.moveT = Math.min(1, w.moveT + dt / w.moveDur);
+          const e = easeOut(w.moveT);
+          w.x = w.moveFromX + (cx - w.moveFromX) * e;
+          w.y = w.moveFromY + (cy - w.moveFromY) * e;
+
+          if (w.moveT >= 1) {
+            const cj = w.cellJob;
+            cj.done = true;
+            matrixDoneCount = Math.min(37, matrixDoneCount + 1);
+            cj.cell.classList.add(cj.cell.dataset.litClass, "pop");
+            setTimeout(() => cj.cell.classList.remove("pop"), 160);
+            spawnClick(w, cx, cy, "#4ade80");
+            updateMatrixText();
+
+            // Immediately hop to next sequential cell
+            const next = matrixQueue.find(c => !c.done && !c.claimed);
+            if (next) {
+              next.claimed = true;
+              w.cellJob = next;
+              w.moveFromX = w.x;
+              w.moveFromY = w.y;
+              w.moveT = 0;
+              w.moveDur = 0.085;
+            } else {
+              w.state = "parked";
+              w.cellJob = null;
+            }
+          }
+        }
+
+        // 5. Update Status & Handle Parked Workers (100% STABLE — NEVER FLOAT OR ORBIT)
+        if (!hasWork) {
+          idleCleanTimer += dt;
+          if (statusEl) {
+            statusEl.classList.remove("building");
+            statusEl.innerHTML = '<span class="dot"></span> LIVE OS • 37 TOOLS';
+          }
+          // Stay completely still/stable for 0.35s so user sees finished placement, then fade out cleanly
+          if (idleCleanTimer > 0.35) {
+            workers.forEach(w => {
+              w.state = "exit";
+              w.alpha = Math.max(0, w.alpha - dt * 2.8);
+            });
+          }
+        } else {
+          idleCleanTimer = 0;
+          if (statusEl) {
+            const pct = totalJobs > 0 ? Math.min(99, Math.round((doneJobs / totalJobs) * 100)) : 50;
+            statusEl.classList.add("building");
+            statusEl.innerHTML = `<span class="dot"></span> AGENTS BUILDING • ${pct}%`;
+          }
+        }
+
+        // 6. Draw Click Ripples & Crisp Pointers
+        for (let i = clicks.length - 1; i >= 0; i--) {
+          const c = clicks[i];
+          c.r += dt * 46;
+          c.alpha -= dt * 3.8;
+          if (c.alpha <= 0) { clicks.splice(i, 1); continue; }
+          ctx.save();
+          ctx.strokeStyle = c.color;
+          ctx.globalAlpha = c.alpha;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        for (const w of workers) {
+          if (w.clickTimer > 0) {
+            w.clickTimer = Math.max(0, w.clickTimer - dt);
+            w.clickScale = 0.8 + 0.2 * (1 - w.clickTimer / 0.14);
+          } else {
+            w.clickScale = 1;
+          }
+          // Only draw workers that are on-duty or stably parked after finishing a job
+          if (w.alpha > 0.02) {
+            drawCursor(w.x, w.y, w.clickScale, w.alpha);
+          }
+        }
+
+        // Sleep loop completely once faded out (0% idle battery/CPU)
+        const anyVisible = workers.some(w => w.alpha > 0.02);
+        if (!hasWork && !anyVisible && clicks.length === 0 && snapLines.length === 0) {
           ctx.clearRect(0, 0, vw, vh);
           running = false;
           rafId = null;
@@ -2208,92 +2170,70 @@
         }
       }
 
-      function setupScrollObserver() {
-        if (observer) observer.disconnect();
-        observer = new IntersectionObserver(entries => {
-          let woke = false;
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const t = tasks.get(entry.target);
-            if (t && t.stage === "waiting") {
-              t.doc = getDocRect(t.el);
-              t.stage = "queued";
-              woke = true;
-            }
-          });
-          if (woke) {
-            wakeAgentsNearViewport();
-            ensureLoop();
-          }
-        }, { rootMargin: "0px 0px -30px 0px", threshold: 0.05 });
+      function startFresh(scrollTop) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (watchTimer) clearInterval(watchTimer);
+        running = false;
+        rafId = null;
+        clicks.length = 0;
+        snapLines.length = 0;
+        jobs.clear();
+        totalJobs = 0;
+        doneJobs = 0;
+        matrixActive = false;
+        idleCleanTimer = 0;
 
-        tasks.forEach(t => {
-          if (t.stage === "waiting") observer.observe(t.el);
+        if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
+
+        matrixCells.forEach(c => c.classList.remove("lit-g", "lit-c", "lit-y", "pop"));
+
+        document.querySelectorAll("[data-job]").forEach(el => {
+          const r = el.getBoundingClientRect();
+          const visibleNow = r.top < vh + 90 && r.bottom > -40;
+          armElement(el, visibleNow, false);
         });
+
+        createWorkers();
+        watchTimer = setInterval(checkScroll, 240);
+        ensureLoop();
+      }
+
+      function buildList(nodeList) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const arr = Array.from(nodeList);
+        if (!arr.length) return;
+
+        jobs.forEach((j, el) => {
+          if (!document.body.contains(el)) jobs.delete(el);
+        });
+
+        arr.forEach((el, idx) => {
+          el.setAttribute("data-job", "drag");
+          el.setAttribute("data-wave", String(idx));
+          el.setAttribute("data-from", idx % 2 === 0 ? "left" : "right");
+          armElement(el, true, true);
+        });
+
+        idleCleanTimer = 0;
+        wakeWorkersForScroll();
+        ensureLoop();
       }
 
       function init() {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         resize();
         window.addEventListener("resize", resize);
+        window.addEventListener("scroll", checkScroll, { passive: true });
+        window.addEventListener("touchmove", checkScroll, { passive: true });
         startFresh(false);
-      }
-
-      function startFresh(scrollTop) {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        if (rafId) cancelAnimationFrame(rafId);
-        running = false;
-        rafId = null;
-        clearInterval(titleTimer);
-        countTimers.forEach(t => clearInterval(t));
-        ripples.length = 0;
-        tasks.clear();
-        totalArmed = 0;
-        totalCompleted = 0;
-        matrixActive = false;
-
-        if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
-
-        // Reset matrix cells dark until swarm reaches matrix
-        matrixCells.forEach(c => c.classList.remove("lit-g", "lit-c", "lit-y", "pop"));
-
-        const nodes = document.querySelectorAll("[data-swarm]");
-        nodes.forEach(el => {
-          const doc = getDocRect(el);
-          const visibleNow = isInViewport(doc);
-          armElement(el, visibleNow, false);
-        });
-
-        makeAgents();
-        wakeAgentsNearViewport();
-        setupScrollObserver();
-        ensureLoop();
-      }
-
-      function injectElements(nodeList, fastMini) {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const arr = Array.from(nodeList);
-        if (!arr.length) return;
-
-        // Clean any old finished drawer items from tasks map
-        tasks.forEach((t, el) => {
-          if (!document.body.contains(el)) tasks.delete(el);
-        });
-
-        arr.forEach((el, idx) => {
-          el.setAttribute("data-swarm", String(idx));
-          armElement(el, true, fastMini);
-        });
-
-        wakeAgentsNearViewport();
-        ensureLoop();
       }
 
       function replay() {
         startFresh(true);
       }
 
-      return { init, replay, injectElements, refreshDocRects };
+      return { init, replay, buildList, checkScroll };
     })();
 
     document.addEventListener('keydown', e => {
@@ -2312,7 +2252,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       applyAppConfig();
       initToolMatrix();
-      setTimeout(() => SwarmEngine.init(), 80);
+      setTimeout(() => WorkerSwarm.init(), 80);
     });
   </script>
 </body>
