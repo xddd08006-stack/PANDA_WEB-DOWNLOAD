@@ -32,26 +32,27 @@
       pointer-events: none;
     }
 
+    /* GPU-Free Radial Glows (Identical look, 0% mobile frame drop) */
     .glow-orb {
       position: fixed;
-      width: 340px;
-      height: 340px;
+      width: 440px;
+      height: 440px;
       border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.22;
       z-index: 0;
       pointer-events: none;
-      animation: pulseOrb 6s ease-in-out infinite alternate;
     }
-    .orb-1 { top: -80px; left: -60px; background: #facc15; }
-    .orb-2 { bottom: -90px; right: -60px; background: #38bdf8; animation-delay: 2s; }
-
-    @keyframes pulseOrb {
-      0% { transform: scale(0.95); opacity: 0.16; }
-      100% { transform: scale(1.14); opacity: 0.3; }
+    .orb-1 {
+      top: -140px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.18) 0%, rgba(250, 204, 21, 0) 70%);
+    }
+    .orb-2 {
+      bottom: -150px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(56, 189, 248, 0) 70%);
     }
 
-    /* ===== PRECISION WORKER CANVAS LAYER ===== */
+    /* ===== 60FPS SMOOTH WORKER CANVAS ===== */
     #workerCanvas {
       position: fixed;
       inset: 0;
@@ -61,16 +62,13 @@
       z-index: 90;
     }
 
-    /* Clean pre-build / active-drag states (Zero layout shift, scroll-safe) */
+    /* Smooth GPU-only states (No sudden snap / no outline jitter) */
     .wk-hidden {
       opacity: 0 !important;
       visibility: hidden;
     }
-    .wk-dragging {
-      opacity: 0.94 !important;
+    .wk-active {
       visibility: visible !important;
-      outline: 1px dashed rgba(56, 189, 248, 0.78) !important;
-      outline-offset: 2px;
       will-change: transform, opacity;
       z-index: 5;
     }
@@ -78,7 +76,6 @@
       opacity: 1;
       visibility: visible;
       transform: none;
-      outline: none;
       will-change: auto;
     }
 
@@ -87,11 +84,10 @@
       z-index: 1;
       width: 100%;
       max-width: 470px;
-      background: rgba(11, 21, 40, 0.9);
-      backdrop-filter: blur(16px);
+      background: rgba(11, 21, 40, 0.94);
       border: 1px solid rgba(250, 204, 21, 0.34);
       border-radius: 26px;
-      padding: 26px 18px 24px;
+      padding: 24px 18px 24px;
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.82), inset 0 0 28px rgba(250, 204, 21, 0.05);
       text-align: center;
     }
@@ -108,7 +104,7 @@
       font-size: 9.5px;
       font-weight: 750;
       color: #22c55e;
-      letter-spacing: 0.45px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
@@ -118,7 +114,7 @@
 
     .replay-btn {
       background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.36);
+      border: 1px solid rgba(56, 189, 248, 0.34);
       color: #7dd3fc;
       font-size: 10px;
       font-weight: 750;
@@ -161,8 +157,8 @@
     .panda-avatar {
       font-size: 48px;
       line-height: 1;
-      filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.48));
-      animation: pandaBounce 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.45));
+      animation: pandaBounce 2.4s ease-in-out infinite;
       user-select: none;
     }
 
@@ -170,7 +166,7 @@
     @keyframes spinReverse { to { transform: rotate(-360deg); } }
     @keyframes pandaBounce {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-7px) scale(1.06); }
+      50% { transform: translateY(-6px) scale(1.05); }
     }
 
     .badge {
@@ -224,74 +220,37 @@
       font-size: 12.8px;
       color: #cbd5e1;
       line-height: 1.5;
-      margin-bottom: 13px;
+      margin-bottom: 14px;
     }
     .tagline b { color: #facc15; font-weight: 700; }
 
+    /* Evergreen Spec Highlights (Zero hardcoded counts) */
     .spec-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
     .spec-pill {
-      background: rgba(7, 13, 25, 0.9);
+      background: rgba(7, 13, 25, 0.92);
       border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 11px;
-      padding: 7px 4px;
+      border-radius: 12px;
+      padding: 8px 4px;
     }
     .spec-num {
       display: block;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 850;
       color: #facc15;
       line-height: 1.15;
     }
     .spec-lbl {
       display: block;
-      font-size: 9.5px;
+      font-size: 9.3px;
       color: #94a3b8;
       font-weight: 600;
       margin-top: 2px;
     }
-
-    /* ===== 37-TOOL LIVE TELEMETRY GRID ===== */
-    .matrix-wrap {
-      background: rgba(5, 10, 20, 0.86);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 11px;
-      padding: 7px 9px 8px;
-      margin-bottom: 13px;
-      text-align: left;
-    }
-    .matrix-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 9px;
-      font-weight: 700;
-      color: #64748b;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-    .matrix-head span:last-child { color: #4ade80; }
-    .tool-matrix {
-      display: grid;
-      grid-template-columns: repeat(19, 1fr);
-      gap: 3px;
-    }
-    .m-cell {
-      height: 7px;
-      border-radius: 2px;
-      background: rgba(30, 41, 59, 0.75);
-      transition: background 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
-    }
-    .m-cell.lit-g { background: #22c55e; box-shadow: 0 0 5px rgba(34, 197, 94, 0.55); }
-    .m-cell.lit-c { background: #38bdf8; box-shadow: 0 0 5px rgba(56, 189, 248, 0.55); }
-    .m-cell.lit-y { background: #facc15; box-shadow: 0 0 5px rgba(250, 204, 21, 0.55); }
-    .m-cell.pop { transform: scale(1.25); }
 
     .btn {
       position: relative;
@@ -360,7 +319,7 @@
 
     .feat {
       position: relative;
-      background: rgba(7, 13, 25, 0.86);
+      background: rgba(7, 13, 25, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 15px;
       padding: 11px 12px;
@@ -801,7 +760,7 @@
       letter-spacing: 0.4px;
     }
 
-    /* Feature Detail Modal (Always above Worker Canvas) */
+    /* Feature Detail Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -922,13 +881,13 @@
   <div class="glow-orb orb-1"></div>
   <div class="glow-orb orb-2"></div>
 
-  <!-- 60fps Precision Mouse-Worker Canvas -->
+  <!-- 60fps Smooth Precision Worker Canvas -->
   <canvas id="workerCanvas" aria-hidden="true"></canvas>
 
   <main class="card" id="mainCard">
     <div class="top-hud">
       <div class="build-status" id="buildStatus"><span class="dot"></span> LIVE OS</div>
-      <button type="button" class="replay-btn" onclick="WorkerSwarm.replay()">⚡ Replay Build</button>
+      <button type="button" class="replay-btn" onclick="WorkerSwarm.replay()">↻ Replay</button>
     </div>
 
     <div class="panda-stage" data-job="drag" data-wave="0" data-from="left">
@@ -940,22 +899,14 @@
     <div class="badge" data-job="drag" data-wave="0" data-from="right"><span class="dot"></span> Official Stable Build • <span data-ver>v5.2.8</span></div>
     <h1 id="heroTitle" data-job="type" data-wave="1">PANDA AI</h1>
     <div class="sub-pill" id="heroSub" data-job="type" data-wave="1">Native Android AI Operating Assistant</div>
-    <p class="tagline" data-job="box" data-wave="2">Sirf chatbot nahi — tumhara real <b>Android Auto-Pilot</b>. 15 Native Kotlin Modules, 37 AI Action Tools, Live Voice aur <b>Zero-Delete Hardware Lock</b> — 100% Free Gemini API ready.</p>
+    <p class="tagline" data-job="box" data-wave="2">Sirf chatbot nahi — tumhara real <b>Android Auto-Pilot</b>. Native Kotlin Architecture, Autonomous Action Tools, Live Voice aur <b>Zero-Delete Hardware Lock</b> — 100% Free Gemini API ready.</p>
 
+    <!-- Evergreen Spec Strip (Never needs manual count updates) -->
     <div class="spec-strip">
-      <div class="spec-pill" data-job="drag" data-wave="2" data-from="left"><span class="spec-num" data-count="15">15</span><span class="spec-lbl">Kotlin Modules</span></div>
-      <div class="spec-pill" data-job="drag" data-wave="2" data-from="top"><span class="spec-num" data-count="37">37</span><span class="spec-lbl">AI Action Tools</span></div>
-      <div class="spec-pill" data-job="drag" data-wave="2" data-from="bottom"><span class="spec-num">0.05s</span><span class="spec-lbl">Local Reflex</span></div>
-      <div class="spec-pill" data-job="drag" data-wave="2" data-from="right"><span class="spec-num">100%</span><span class="spec-lbl">Free API Ready</span></div>
-    </div>
-
-    <!-- 37-Tool Live Telemetry Grid (Workers click cell-by-cell like GitHub graph) -->
-    <div class="matrix-wrap" id="matrixWrap" data-job="matrix" data-wave="3">
-      <div class="matrix-head">
-        <span>37 AI Action Tools • Autonomous Grid</span>
-        <span id="matrixCount">37/37 ACTIVE</span>
-      </div>
-      <div class="tool-matrix" id="toolMatrix"></div>
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="left"><span class="spec-num">100%</span><span class="spec-lbl">Native OS</span></div>
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="top"><span class="spec-num">0.05s</span><span class="spec-lbl">Local Reflex</span></div>
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="bottom"><span class="spec-num">Zero</span><span class="spec-lbl">Delete Lock</span></div>
+      <div class="spec-pill" data-job="drag" data-wave="2" data-from="right"><span class="spec-num">Free</span><span class="spec-lbl">Gemini API</span></div>
     </div>
 
     <!-- First-Screen Quick Download Button -->
@@ -963,8 +914,8 @@
       ⬇️ Download Panda AI <span data-ver>v5.2.8</span> (<span data-size>3.02 MB</span>)
     </a>
 
-    <div class="section-hint" data-job="box" data-wave="4">
-      <span>Top 6 Core Systems</span>
+    <div class="section-hint" data-job="box" data-wave="3">
+      <span>Core Systems</span>
       <span>Tap card for details ↗</span>
     </div>
 
@@ -972,7 +923,7 @@
       <div class="feat" role="button" tabindex="0" onclick="openFeature(0)" data-job="drag" data-wave="4" data-from="left">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">🧠</span>
-        <div class="feat-title">SSE Brain &amp; 4-Step Loop</div>
+        <div class="feat-title">SSE Brain &amp; Agent Loop</div>
         <div class="feat-desc">Instant word-by-word typing, Fast/Deep Thinking router aur 0.05s offline reflex.</div>
       </div>
 
@@ -980,14 +931,14 @@
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">🎙️</span>
         <div class="feat-title">Holo-Voice &amp; Floating Orb</div>
-        <div class="feat-desc">Two-way live voice call, Kore 4-hr voice cache aur Maps-safe Bluetooth Co-Pilot.</div>
+        <div class="feat-desc">Two-way live voice call, Kore voice cache aur Maps-safe Bluetooth Co-Pilot.</div>
       </div>
 
       <div class="feat" role="button" tabindex="0" onclick="openFeature(2)" data-job="drag" data-wave="5" data-from="left">
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">⚡</span>
         <div class="feat-title">WhatsApp &amp; Screen Pilot</div>
-        <div class="feat-desc">WhatsApp send/read/call, YouTube auto-play aur 0.3s muscle-memory screen tap.</div>
+        <div class="feat-desc">WhatsApp send/read/call, YouTube auto-play aur muscle-memory screen tap.</div>
       </div>
 
       <div class="feat" role="button" tabindex="0" onclick="openFeature(3)" data-job="drag" data-wave="5" data-from="right">
@@ -1001,7 +952,7 @@
         <span class="feat-arrow">↗</span>
         <span class="feat-icon">💼</span>
         <div class="feat-title">Finance &amp; Daily Secretary</div>
-        <div class="feat-desc">UPI/Bank expense tracker, EMI scheduler, safe reminder delete &amp; 30s briefings.</div>
+        <div class="feat-desc">UPI/Bank expense tracker, EMI scheduler, safe reminder delete &amp; daily briefings.</div>
       </div>
 
       <div class="feat" role="button" tabindex="0" onclick="openFeature(5)" data-job="drag" data-wave="6" data-from="right">
@@ -1012,9 +963,9 @@
       </div>
     </section>
 
-    <!-- MORE BUTTON: Complete A-to-Z Showcase in Clean Swipeable Tabs -->
+    <!-- MORE BUTTON: Clean, Evergreen, Future-Proof -->
     <button type="button" class="more-btn" id="moreBtn" aria-expanded="false" onclick="toggleMore()" data-job="drag" data-wave="7" data-from="bottom">
-      ✨ More Features — Explore All 37 Tools &amp; 15 Modules (A-to-Z) ▾
+      ✨ More Features ▾
     </button>
 
     <section class="more-drawer" id="moreDrawer">
@@ -1037,7 +988,7 @@
         <b>Transparency Note:</b> Android OS security ki wajah se WhatsApp/YouTube/Screen automation tab kaam karta hai jab phone unlocked &amp; screen ON ho. App 100% Free Gemini API keys (BYOK) par chalta hai — zero compulsory monthly API bill.
       </div>
 
-      <button type="button" class="hide-more-btn" onclick="toggleMore()">▴ Collapse Full Showcase</button>
+      <button type="button" class="hide-more-btn" onclick="toggleMore()">▴ Collapse More Features</button>
     </section>
 
     <!-- Live SSE Typing Preview -->
@@ -1102,7 +1053,7 @@
       ✈️ Need Setup Help or Pro Plan? Message on Telegram
     </a>
 
-    <div class="brand-footer" data-job="type" data-wave="10">🐼 PANDA AI v5.2.8 • 15 Native Kotlin Modules • Official Distribution</div>
+    <div class="brand-footer" data-job="type" data-wave="10">🐼 PANDA AI v5.2.8 • Native Android AI OS • Official Distribution</div>
   </main>
 
   <!-- Feature Details Bottom Sheet Modal -->
@@ -1149,39 +1100,23 @@
       });
       const footer = document.querySelector(".brand-footer");
       if (footer) {
-        footer.textContent = "🐼 PANDA AI " + vTag + " • 15 Native Kotlin Modules • Official Distribution";
+        footer.textContent = "🐼 PANDA AI " + vTag + " • Native Android AI OS • Official Distribution";
+        footer.dataset.origText = footer.textContent;
       }
     }
 
-    /* ===== 1. 37-TOOL MATRIX SETUP ===== */
-    const matrixCells = [];
-    function initToolMatrix() {
-      const grid = document.getElementById("toolMatrix");
-      grid.innerHTML = "";
-      matrixCells.length = 0;
-      const palette = ["lit-g", "lit-c", "lit-y", "lit-g", "lit-c"];
-      for (let i = 0; i < 38; i++) {
-        const cell = document.createElement("div");
-        const litClass = i === 37 ? "lit-y" : palette[i % palette.length];
-        cell.className = "m-cell " + litClass;
-        cell.dataset.litClass = litClass;
-        grid.appendChild(cell);
-        matrixCells.push(cell);
-      }
-    }
-
-    /* ===== 2. LIVE SSE DEMO STREAMING ===== */
+    /* ===== 1. LIVE SSE DEMO STREAMING ===== */
     const demos = [
       {
         tag: "🚗 SET_STATUS • Auto-Expires in 30m",
         text: '"Status 30 min Driving set! Incoming SMS/callers ko polite auto-reply milega aur time khatam hote hi status khud clear ho jayega."'
       },
       {
-        tag: "✓ 4-Step Autonomous Loop Executed",
+        tag: "✓ Autonomous Agent Loop Executed",
         text: '"Ji Sir, contact match karke WhatsApp message send kar diya aur YouTube par song play ho gaya — Bluetooth audio glitch-free hai."'
       },
       {
-        tag: "🌅 30-Sec Morning Briefing (3 Live Tools)",
+        tag: "🌅 Morning Briefing • Live Sync",
         text: '"Good Morning Sir! 2 VIP alerts unread hain, aaj 1 client payment scheduled hai aur kal ka total UPI cashflow ₹1,450 raha."'
       },
       {
@@ -1213,14 +1148,14 @@
       }, 18);
     }
 
-    /* ===== 3. TOP 6 CARD MODAL DETAILS ===== */
+    /* ===== 2. CORE FEATURE CARD MODAL DETAILS ===== */
     const featureDetails = [
       {
         icon: "🧠",
         title: "Core AI Brain & Speed Engine",
         points: [
           "SSE Live Token Streaming: Official Gemini App jaisa instant word-by-word typing — zero full-wait lag.",
-          "Fast vs Deep Thinking Router: Normal chat zero-lag Fast Mode (budget 0); Deep Research ON par 4096 high-thinking auto-activate.",
+          "Fast vs Deep Thinking Router: Normal chat zero-lag Fast Mode par; Deep Research ON par high-thinking auto-activate.",
           "0.05s Zero-API Local Reflex + Offline Brain + Auto-Heal Multi-Key Rotation (zero rate-limit crash).",
           "Honest Tool-Result Lock & Intent-First AI: Normal venting par bina permission call/SMS nahi, aur fail hone par 100% sach report."
         ],
@@ -1231,7 +1166,7 @@
         title: "Holo-Voice, Floating Orb & Bluetooth",
         points: [
           "Low-latency two-way WebSocket Live Voice call with real-time subtitles, VAD aur hands-free tool execution.",
-          "Kore Natural AI Voice + 4-hour local WAV cache taaki repeat audio par API quota waste na ho.",
+          "Kore Natural AI Voice + local WAV cache taaki repeat audio par API quota waste na ho.",
           "Floating Panda Orb se kisi bhi app ke upar 1-tap access + Home-screen-only clean 🫧 toggle.",
           "Smart Bluetooth Co-Pilot: Phone call par instant mute aur Live band hote hi SCO cleanly release (Google Maps/music glitch-free)."
         ],
@@ -1243,7 +1178,7 @@
         points: [
           "WHATSAPP_SEND, WHATSAPP_READ aur WHATSAPP_CALL voice/text command par direct execute hote hain.",
           "YOUTUBE tool search karke automatically first video play karta hai.",
-          "READ_SCREEN & CLICK_TEXT: Active app ki screen padhkar text type aur target button smart tap (0.3s Muscle-Memory UI Cache)."
+          "READ_SCREEN & CLICK_TEXT: Active app ki screen padhkar text type aur target button smart tap (Muscle-Memory UI Cache)."
         ],
         example: 'Command: "WhatsApp par unread message padh kar sunao aur reply bhej do" — Panda Accessibility Engine khud execute karegi.'
       },
@@ -1252,7 +1187,7 @@
         title: "Calls, VIP Priority & Smart SMS",
         points: [
           "Direct CALL, SEARCH_CONTACT (emoji-safe VIP matching), CALL_LOG, READ_SMS aur SEND_SMS.",
-          "Auto SMS Reply Engine with 12-minute manual reply cooldown safety.",
+          "Auto SMS Reply Engine with smart manual reply cooldown safety.",
           "SET_STATUS Bridge: Temporary driving/meeting status jo auto-replies handle karke time khatam hone par khud clear ho jata hai.",
           "SEARCH_NOTIFS: WhatsApp, Bank aur saare apps ke notifications keyword se search."
         ],
@@ -1264,10 +1199,10 @@
         points: [
           "LOG_EXPENSE, EXPENSE_REPORT aur SCHEDULE_PAYMENT se daily kharch, UPI debit-credit aur EMI/client dates track karo.",
           "Safe Reminder Manager: Keyword se list/delete karo — multiple match par bulk-delete block karke exact confirm poochta hai.",
-          "30-Sec Executive Routines: Good Morning par VIP + tasks/payments briefing; Good Night par daily cashflow wrap-up.",
+          "Executive Routines: Good Morning par VIP + tasks/payments briefing; Good Night par daily cashflow wrap-up.",
           "Long-Term Memory (REMEMBER, FORGET_MEMORY, SAVE_DATE) + LEARN_RULE self-learning mood engine."
         ],
-        example: 'Bolo: "Good Night" — Panda din bhar ka total kharch, pending payments aur kal ke reminders 30 second mein summarize kar degi.'
+        example: 'Bolo: "Good Night" — Panda din bhar ka total kharch, pending payments aur kal ke reminders summarize kar degi.'
       },
       {
         icon: "🛡️",
@@ -1303,16 +1238,16 @@
       document.body.classList.remove('modal-open');
     }
 
-    /* ===== 4. COMPLETE A-TO-Z SHOWCASE TABS ===== */
+    /* ===== 3. COMPLETE EVERGREEN SHOWCASE TABS (ZERO HARDCODED COUNTS) ===== */
     const showcaseTabs = [
       {
         label: "🧠 AI Brain",
-        title: "1. Core AI Brain, Reasoning & Speed",
-        badge: "SSE + 4-Step Loop",
+        title: "Core AI Brain, Reasoning & Speed",
+        badge: "SSE + Agent Loop",
         items: [
           ["Live Token Streaming (SSE)", "Official Gemini App jaisa instant word-by-word live typing — poora jawab aane ka wait nahi."],
-          ["Fast vs Deep Thinking Router", "Normal chat/SMS ke liye Fast Mode (thinkingBudget = 0, zero lag); ✨ Deep Research ON par High Thinking (4096 budget)."],
-          ["4-Step Autonomous Agent Loop", "Ek command par step-by-step action run, live result verify aur agla step execute (Contact Search → VIP Match → Call/SMS)."],
+          ["Fast vs Deep Thinking Router", "Normal chat/SMS ke liye zero-lag Fast Mode; ✨ Deep Research ON par High Thinking auto-activate."],
+          ["Multi-Step Autonomous Agent Loop", "Ek command par step-by-step action run, live result verify aur agla step execute (Contact Search → VIP Match → Call/SMS)."],
           ["Honest Tool-Result Lock & Intent-First", "Fail/NOT_FOUND par zero fake claims; normal venting par bina permission call/SMS trigger nahi."],
           ["Multimodal + Live Web Search", "Photos, PDFs, audio, video, docs ek saath analyze + real-time news, gold/stock prices aur weather."],
           ["0.05s Local Reflex & Auto-Heal Keys", "Common triggers bina internet/API quota ke instant + rate-limit par automatic next healthy key/model shift."]
@@ -1321,11 +1256,11 @@
       },
       {
         label: "🎙️ Holo-Voice",
-        title: "2. Holo-Voice Live Call & Floating HUD",
-        badge: "4 Modules",
+        title: "Holo-Voice Live Call & Floating HUD",
+        badge: "Live Audio",
         items: [
           ["Real-Time Two-Way Live Voice", "Low-latency WebSocket voice call with live subtitles, VAD aur real-time hands-free tool execution."],
-          ["Kore Natural AI Voice + 4-Hr Cache", "High-clarity natural voice playback + 4-hour local WAV cache taaki repeat audio par API quota bache."],
+          ["Kore Natural AI Voice + Local Cache", "High-clarity natural voice playback + local WAV cache taaki repeat audio par API quota bache."],
           ["Floating Panda Orb & Assist Overlay", "Phone ke kisi bhi app ke upar 1-tap instant access + clean Home-screen-only 🫧 ON/OFF toggle."],
           ["Smart Bluetooth Announcer", "Earphones par alerts/briefings; phone call par instant mute aur Live band hote hi SCO cleanly release (Maps/music glitch-free)."]
         ],
@@ -1334,12 +1269,12 @@
       },
       {
         label: "📞 Calls & SMS",
-        title: "3. Phone, Calls & Smart SMS",
-        badge: "7 Action Tools",
+        title: "Phone, Calls & Smart SMS",
+        badge: "Comms Engine",
         items: [
           ["VIP Priority Calls & Contact Match", "Direct phone calls with VIP priority aur emoji-safe smart contact matching."],
           ["Call Logs, SMS Read & Send", "Recent call history & incoming SMS ki instant summary + kisi bhi contact par direct SMS."],
-          ["Auto SMS Reply + 12-Min Cooldown", "Incoming SMS par context-aware intelligent auto-reply + manual reply cooldown safety."],
+          ["Auto SMS Reply + Cooldown Safety", "Incoming SMS par context-aware intelligent auto-reply + manual reply cooldown protection."],
           ["Auto-Expiring Owner Status Bridge", '"30 min driving/meeting mein hoon" bolte hi temporary status — callers ko auto-info, time khatam hote hi auto-clear.'],
           ["App Notification Keyword Search", "WhatsApp, Bank aur saare apps ke notifications keyword se turant search karna."]
         ],
@@ -1347,19 +1282,19 @@
       },
       {
         label: "💬 WhatsApp",
-        title: "4. WhatsApp & Screen Autopilot",
-        badge: "6 Action Tools",
+        title: "WhatsApp & Screen Autopilot",
+        badge: "Auto-Pilot",
         items: [
           ["WhatsApp Send, Read & Call", "Contact chat open karke message send, unread chat read ya direct Voice/Video call (Screen ON & unlocked)."],
           ["YouTube Auto-Play", "YouTube par search karke automatically first video play karna."],
-          ["Screen Read & 0.3s Muscle-Memory Tap", "Active app screen read, text type aur target button par ultra-fast smart tap."]
+          ["Screen Read & Muscle-Memory Tap", "Active app screen read, text type aur target button par ultra-fast smart tap."]
         ],
         pills: ["WHATSAPP_SEND", "WHATSAPP_READ", "WHATSAPP_CALL", "YOUTUBE", "READ_SCREEN", "CLICK_TEXT"]
       },
       {
         label: "📱 Hardware",
-        title: "5. Hardware & Device Controls",
-        badge: "9 Action Tools",
+        title: "Hardware & Device Controls",
+        badge: "Device OS",
         items: [
           ["Battery, Live GPS & Weather", "Live battery %, charging alerts, live GPS location aur kisi bhi shehar ka mausam."],
           ["App Launcher & Flashlight", "Phone mein installed koi bhi app voice se open + instant flashlight control."],
@@ -1370,20 +1305,20 @@
       },
       {
         label: "💼 Finance",
-        title: "6. Secretary, Finance & Tasks",
-        badge: "11 Action Tools",
+        title: "Secretary, Finance & Tasks",
+        badge: "Productivity",
         items: [
           ["UPI/Bank Expense & Payment Scheduler", "Daily kharch log, bank/UPI debit-credit tracking, cashflow report aur EMI/client payment dates."],
           ["Safe Reminder Manager", "Timed reminders set/list/delete — multiple match par bulk-delete block karke exact confirmation."],
           ["24-Hr Alarms & Emergency Siren", "Wake-up/scheduled alarms + emergency ke liye instant full-volume loud siren."],
-          ["Tasks & 30-Sec Executive Routines", "Good Morning (VIP/tasks/payments) & Good Night (daily financial wrap-up) briefings."]
+          ["Tasks & Executive Briefings", "Good Morning (VIP/tasks/payments) & Good Night (daily financial wrap-up) briefings."]
         ],
         pills: ["LOG_EXPENSE", "EXPENSE_REPORT", "SCHEDULE_PAYMENT", "ADD_REMINDER", "LIST_REMINDERS", "DELETE_REMINDER", "SET_ALARM", "ALARM", "ADD_TASK", "TASK_REPORT", "CLEAR_TASKS"]
       },
       {
         label: "🧬 Memory",
-        title: "7. Long-Term Memory & Self-Learning",
-        badge: "4 Action Tools",
+        title: "Long-Term Memory & Self-Learning",
+        badge: "Adaptive AI",
         items: [
           ["Permanent Memory & Clean Forget", "Important facts, preferences aur personal details yaad rakhna aur outdated facts hatana."],
           ["Special Dates Tracker", "Birthdays, anniversaries aur important dates save karke waqt par yaad dilana."],
@@ -1392,13 +1327,13 @@
         pills: ["REMEMBER", "FORGET_MEMORY", "SAVE_DATE", "LEARN_RULE"]
       },
       {
-        label: "🛡️ 15 Modules",
-        title: "8. Native Kotlin System Architecture",
-        badge: "15 Kotlin Files",
+        label: "🛡️ Architecture",
+        title: "Native Kotlin System Architecture",
+        badge: "100% Native",
         items: [
-          ["Core Engine (3 Modules)", "UI controller, streaming Gemini brain aur local encrypted preferences/keys."],
-          ["Live Voice & HUD (4 Modules)", "2-way WebSocket voice service, Floating Orb, Assist Overlay aur Maps-safe Bluetooth router."],
-          ["OS Automation & Receivers (8 Modules)", "37-tool Action Bridge, Zero-Delete Accessibility Service, Notifications, SMS/Call/Battery/Reminder/Update receivers."]
+          ["Core Engine", "UI controller, streaming Gemini brain aur local encrypted preferences/keys."],
+          ["Live Voice & HUD", "2-way WebSocket voice service, Floating Orb, Assist Overlay aur Maps-safe Bluetooth router."],
+          ["OS Automation & Receivers", "Autonomous Action Bridge, Zero-Delete Accessibility Service, Notifications, SMS/Call/Battery/Reminder/Update receivers."]
         ],
         pills: [
           "MainActivity", "GeminiEngine", "ConfigManager",
@@ -1448,7 +1383,7 @@
         li.className = 'tool-item';
         li.style.borderLeftColor = tab.goldPills ? '#facc15' : '#38bdf8';
         const pillClass = tab.goldPills ? 't-pill gold' : 't-pill';
-        li.innerHTML = '<b>' + (tab.goldPills ? 'Active Kotlin Modules' : 'Registered AI Action Tools') + '</b>' +
+        li.innerHTML = '<b>' + (tab.goldPills ? 'Native Kotlin Modules' : 'Built-In Action Tools') + '</b>' +
           '<div class="tag-cloud">' +
           tab.pills.map(p => '<span class="' + pillClass + '">' + p + '</span>').join('') +
           '</div>';
@@ -1472,222 +1407,224 @@
       const isOpen = drawer.classList.toggle('open');
       btn.classList.toggle('open', isOpen);
       btn.setAttribute('aria-expanded', String(isOpen));
-      btn.textContent = isOpen
-        ? '▴ Hide Complete A-to-Z Showcase'
-        : '✨ More Features — Explore All 37 Tools & 15 Modules (A-to-Z) ▾';
+      btn.textContent = isOpen ? '▴ Hide More Features' : '✨ More Features ▾';
       if (isOpen) {
         initTabs();
-        setTimeout(() => {
-          drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        requestAnimationFrame(() => {
+          WorkerSwarm.refreshPositions();
           WorkerSwarm.buildList(document.querySelectorAll('#catList .tool-item'));
           WorkerSwarm.checkScroll();
-        }, 70);
+        });
       } else {
-        setTimeout(() => WorkerSwarm.checkScroll(), 60);
+        requestAnimationFrame(() => {
+          WorkerSwarm.refreshPositions();
+          WorkerSwarm.checkScroll();
+        });
       }
     }
 
     /* =========================================================================
-       5. PRECISION MOUSE-WORKER ENGINE (100% PURPOSEFUL — ZERO RANDOM FLOATING)
-       - Every visible arrow is actively clicking, dragging a real DOM piece,
-         typing real text at the caret, or clicking cells in the 37-tool grid.
-       - Idle arrows NEVER orbit in mid-air: they stay completely stable where
-         they last clicked, then pick the next real job or exit cleanly.
+       4. BUTTERY-SMOOTH 60FPS PRECISION WORKER ENGINE (ZERO LAYOUT THRASHING)
+       - Batch-reads ALL element coordinates ONCE before animation (zero reflows)
+       - Silky Quintic Ease-Out glides & cross-fades (zero cut-cut pop-in)
+       - Every cursor performs a real task & parks stably when finished
        ========================================================================= */
     const WorkerSwarm = (() => {
       const canvas = document.getElementById("workerCanvas");
       const ctx = canvas.getContext("2d", { alpha: true });
       const statusEl = document.getElementById("buildStatus");
 
-      const WORKER_COUNT = 8;
+      const WORKER_COUNT = 6;
       let vw = window.innerWidth;
       let vh = window.innerHeight;
       let dpr = 1;
+      let curScrollX = window.scrollX;
+      let curScrollY = window.scrollY;
+      let cardLeftEdge = 18;
       let rafId = null;
       let lastTs = 0;
       let running = false;
       let watchTimer = null;
 
       const workers = [];
-      const jobs = new Map();        // Element -> Job
-      const clicks = [];             // Crisp click-rings
-      const snapLines = [];          // Temporary red/cyan alignment snap lines
-      let matrixQueue = [];          // 38 matrix cells in clean left-to-right order
-      let matrixActive = false;
-      let matrixDoneCount = 0;
+      const jobs = new Map();
+      const clicks = [];
+      const snapLines = [];
       let totalJobs = 0;
       let doneJobs = 0;
       let idleCleanTimer = 0;
 
-      const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-      const easeOut = t => 1 - Math.pow(1 - t, 3);
+      // Ultra-smooth curves (no sudden acceleration or harsh stops)
+      const easeInOutQuart = t => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
+      const easeOutQuint = t => 1 - Math.pow(1 - t, 5);
+      const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+      function measureElement(el) {
+        // Temporarily ensure no transform skews measurement
+        const prev = el.style.transform;
+        if (prev) el.style.transform = "";
+        const r = el.getBoundingClientRect();
+        if (prev) el.style.transform = prev;
+        return {
+          x: r.left + window.scrollX,
+          y: r.top + window.scrollY,
+          w: r.width,
+          h: r.height
+        };
+      }
+
+      function refreshPositions() {
+        curScrollX = window.scrollX;
+        curScrollY = window.scrollY;
+        const card = document.getElementById("mainCard");
+        if (card) cardLeftEdge = card.getBoundingClientRect().left + window.scrollX + 18;
+
+        jobs.forEach(job => {
+          if (job.stage === "done") return;
+          job.doc = measureElement(job.el);
+        });
+      }
 
       function resize() {
         vw = window.innerWidth;
         vh = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         canvas.width = Math.round(vw * dpr);
         canvas.height = Math.round(vh * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        refreshPositions();
         checkScroll();
       }
 
       function createWorkers() {
         workers.length = 0;
         for (let i = 0; i < WORKER_COUNT; i++) {
-          const sx = i % 2 === 0 ? 18 : vw - 22;
-          const sy = 90 + (i * 58) % Math.max(180, vh - 160);
+          const sx = i % 2 === 0 ? 16 : vw - 22;
+          const sy = 96 + (i * 72) % Math.max(200, vh - 180);
           workers.push({
             id: i,
             x: sx, y: sy,
             alpha: 0,
+            targetAlpha: 0,
             clickScale: 1,
             clickTimer: 0,
-            state: "parked",   // parked | job | cell | exit
+            state: "parked",
             job: null,
-            cellJob: null,
-            moveFromX: sx, moveFromY: sy,
-            moveToX: sx, moveToY: sy,
-            moveT: 1, moveDur: 0.28,
-            restTimer: 0
+            moveFromX: sx, moveFromY: sy
           });
         }
       }
 
       function spawnClick(w, x, y, accent) {
-        w.clickTimer = 0.14;
-        clicks.push({ x, y, r: 2, alpha: 0.9, color: accent || "#ffffff" });
+        w.clickTimer = 0.16;
+        clicks.push({ x, y, r: 2, alpha: 0.78, color: accent || "#ffffff" });
       }
 
-      function spawnSnap(x, y, duration) {
-        snapLines.push({ x, y, life: duration || 0.24, maxLife: duration || 0.24 });
-      }
-
-      function getRestRect(el, curOx, curOy) {
-        const r = el.getBoundingClientRect();
-        return {
-          x: r.left - (curOx || 0),
-          y: r.top - (curOy || 0),
-          w: r.width,
-          h: r.height
-        };
+      function spawnSnap(x, y) {
+        snapLines.push({ x, y, life: 0.28, maxLife: 0.28 });
       }
 
       function getDragStartOffset(fromDir) {
-        const dist = Math.min(82, vw * 0.18);
-        if (fromDir === "left") return { ox: -dist, oy: -10 };
-        if (fromDir === "right") return { ox: dist, oy: -10 };
-        if (fromDir === "top") return { ox: 0, oy: -48 };
-        return { ox: 0, oy: 44 };
+        const dist = Math.min(54, vw * 0.13);
+        if (fromDir === "left") return { ox: -dist, oy: -4 };
+        if (fromDir === "right") return { ox: dist, oy: -4 };
+        if (fromDir === "top") return { ox: 0, oy: -32 };
+        return { ox: 0, oy: 30 };
       }
 
-      function armElement(el, immediate, fast) {
-        if (!el) return;
+      function createJobFromMeasurement(el, doc, immediate, fast) {
         const type = el.getAttribute("data-job") || "drag";
         const wave = parseInt(el.getAttribute("data-wave") || "0", 10);
         const fromDir = el.getAttribute("data-from") || "bottom";
 
-        // Save original plain text for caret-typing elements
         let fullText = "";
         if (type === "type") {
           if (!el.dataset.origText) el.dataset.origText = el.textContent;
           fullText = el.dataset.origText;
-          el.textContent = "";
-          el.classList.remove("wk-done", "wk-dragging");
-          el.classList.add("wk-hidden");
-        } else {
-          el.classList.remove("wk-done", "wk-dragging");
-          el.classList.add("wk-hidden");
-          el.style.transform = "";
         }
 
-        const scale = fast ? 0.65 : 1.0;
-        const job = {
+        const scale = fast ? 0.7 : 1.0;
+        return {
           el,
-          type, // drag | type | box | matrix
+          doc,
+          type,
           wave,
           fromDir,
           fullText,
-          stage: immediate ? "queued" : "waiting", // waiting | queued | active | done
-          phase: "move", // move -> click -> work -> lock
+          lastCharCount: -1,
+          stage: immediate ? "queued" : "waiting",
+          phase: "move",
           t: 0,
           worker: null,
-          ox: 0, oy: 0,
           startOx: 0, startOy: 0,
-          grabFracX: 0.28,
-          grabFracY: 0.34,
-          moveDur: 0.26 * scale,
-          workDur: (type === "type" ? Math.max(0.42, Math.min(0.85, fullText.length * 0.028)) : (type === "box" ? 0.48 : 0.44)) * scale,
-          caretX: 0,
-          caretY: 0,
-          hasCounter: !!el.querySelector("[data-count]")
+          grabFracX: 0.3,
+          grabFracY: 0.36,
+          moveDur: 0.30 * scale,
+          workDur: (type === "type"
+            ? Math.max(0.46, Math.min(0.88, fullText.length * 0.028))
+            : (type === "box" ? 0.54 : 0.50)) * scale
         };
+      }
 
-        jobs.set(el, job);
-        totalJobs++;
+      function applyHiddenState(job) {
+        const el = job.el;
+        el.classList.remove("wk-done", "wk-active");
+        el.classList.add("wk-hidden");
+        el.style.transform = "";
+        el.style.opacity = "";
+        if (job.type === "type") {
+          el.textContent = "";
+          job.lastCharCount = 0;
+        }
       }
 
       function finalizeElement(job) {
         const el = job.el;
-        el.classList.remove("wk-hidden", "wk-dragging");
+        el.classList.remove("wk-hidden", "wk-active");
         el.classList.add("wk-done");
         el.style.transform = "";
+        el.style.opacity = "";
         if (job.type === "type" && job.fullText) {
           el.textContent = job.fullText;
-        }
-        if (job.hasCounter) {
-          const numEl = el.querySelector("[data-count]");
-          if (numEl) animateSingleCounter(numEl);
         }
         job.stage = "done";
         doneJobs++;
       }
 
-      function animateSingleCounter(el) {
-        const end = parseInt(el.getAttribute("data-count"), 10);
-        let cur = 0;
-        const id = setInterval(() => {
-          cur = Math.min(end, cur + Math.max(1, Math.ceil((end - cur) * 0.3)));
-          el.textContent = cur;
-          if (cur >= end) clearInterval(id);
-        }, 35);
-      }
-
-      function startMatrixCellClicks() {
-        matrixActive = true;
-        matrixDoneCount = 0;
-        matrixQueue = [];
-        const counter = document.getElementById("matrixCount");
-        if (counter) counter.textContent = "0/37 SYNCING";
-
-        // Split 38 cells across 2 clean rows (left-to-right surgical clicking)
-        matrixCells.forEach((cell, idx) => {
-          cell.classList.remove("lit-g", "lit-c", "lit-y", "pop");
-          matrixQueue.push({ cell, idx, claimed: false, done: false });
+      function wakeWorkersForScroll() {
+        if (!workers.length) createWorkers();
+        workers.forEach((w, i) => {
+          if (w.state === "exit" || w.alpha < 0.08) {
+            w.state = "parked";
+            w.x = i % 2 === 0 ? 14 : vw - 18;
+            w.y = Math.min(vh - 60, Math.max(90, vh * 0.55 + (i - 2.5) * 38));
+          }
         });
       }
 
-      function updateMatrixText() {
-        const c = document.getElementById("matrixCount");
-        if (c) c.textContent = matrixDoneCount >= 37 ? "37/37 ACTIVE" : (matrixDoneCount + "/37 SYNCING");
-      }
-
-      /* Bulletproof Scroll Check — Zero Blank Bottom Page */
+      /* Scroll-Safe Viewport Checker (Uses Cached Doc Rects -> Zero Reflow) */
       function checkScroll() {
+        curScrollX = window.scrollX;
+        curScrollY = window.scrollY;
         let woke = false;
         let hasWaiting = false;
 
         jobs.forEach(job => {
           if (job.stage !== "waiting") return;
-          const r = job.el.getBoundingClientRect();
-          if (r.width === 0 && r.height === 0) {
-            hasWaiting = true;
-            return;
+          if (job.doc.w === 0 && job.doc.h === 0) {
+            job.doc = measureElement(job.el);
+            if (job.doc.w === 0 && job.doc.h === 0) {
+              hasWaiting = true;
+              return;
+            }
           }
 
-          if (r.bottom < -40) {
+          const topV = job.doc.y - curScrollY;
+          const botV = topV + job.doc.h;
+
+          if (botV < -40) {
             finalizeElement(job);
-          } else if (r.top < vh + 120) {
+          } else if (topV < vh + 110) {
             job.stage = "queued";
             woke = true;
           } else {
@@ -1707,18 +1644,6 @@
         }
       }
 
-      function wakeWorkersForScroll() {
-        if (!workers.length) createWorkers();
-        workers.forEach((w, i) => {
-          if (w.state === "exit" || w.alpha < 0.1) {
-            w.state = "parked";
-            w.x = i % 2 === 0 ? 12 : vw - 16;
-            w.y = Math.min(vh - 60, Math.max(80, vh * 0.55 + (i - 3) * 32));
-            w.restTimer = 0;
-          }
-        });
-      }
-
       function dispatchJobs() {
         const activeJobs = [];
         const queuedJobs = [];
@@ -1729,8 +1654,7 @@
 
         queuedJobs.sort((a, b) => a.wave - b.wave);
 
-        // Max 4 concurrent real UI tasks so user can clearly watch every click & drag
-        const MAX_CONCURRENT = 4;
+        const MAX_CONCURRENT = 3;
         const minWave = activeJobs.length
           ? Math.min(...activeJobs.map(j => j.wave))
           : (queuedJobs.length ? queuedJobs[0].wave : 99);
@@ -1739,13 +1663,14 @@
           if (activeJobs.length >= MAX_CONCURRENT) break;
           if (job.wave > minWave + 1) break;
 
-          // Pick nearest parked worker
-          const r = job.el.getBoundingClientRect();
+          const vx = job.doc.x - curScrollX;
+          const vy = job.doc.y - curScrollY;
+
           let best = null;
           let bestD = Infinity;
           for (const w of workers) {
             if (w.state !== "parked") continue;
-            const d = Math.hypot(w.x - r.left, w.y - r.top);
+            const d = Math.hypot(w.x - vx, w.y - vy);
             if (d < bestD) { bestD = d; best = w; }
           }
           if (!best) break;
@@ -1758,45 +1683,16 @@
           const startOff = getDragStartOffset(job.fromDir);
           job.startOx = startOff.ox;
           job.startOy = startOff.oy;
-          job.ox = startOff.ox;
-          job.oy = startOff.oy;
 
           best.state = "job";
           best.job = job;
           best.moveFromX = best.x;
           best.moveFromY = best.y;
-          best.alpha = 1;
+          best.targetAlpha = 1;
           activeJobs.push(job);
-        }
-
-        // Dispatch up to 4 workers to click the 37-tool matrix cells cleanly in row order
-        if (matrixActive) {
-          const remaining = matrixQueue.filter(c => !c.done && !c.claimed);
-          if (!remaining.length && matrixQueue.every(c => c.done)) {
-            matrixActive = false;
-            updateMatrixText();
-          } else {
-            let cellWorkers = workers.filter(w => w.state === "cell").length;
-            for (const w of workers) {
-              if (cellWorkers >= 4 || !remaining.length) break;
-              if (w.state === "parked") {
-                const cj = remaining.shift();
-                cj.claimed = true;
-                w.state = "cell";
-                w.cellJob = cj;
-                w.moveFromX = w.x;
-                w.moveFromY = w.y;
-                w.moveT = 0;
-                w.moveDur = 0.14;
-                w.alpha = 1;
-                cellWorkers++;
-              }
-            }
-          }
         }
       }
 
-      /* Crisp Minimalist White Pointer (Identical to viral Swarm video — ZERO trails/dots) */
       function drawCursor(x, y, scale, alpha) {
         if (alpha <= 0.02) return;
         ctx.save();
@@ -1816,15 +1712,17 @@
 
         ctx.fillStyle = "#ffffff";
         ctx.fill();
-        ctx.lineWidth = 1.25;
+        ctx.lineWidth = 1.2;
         ctx.lineJoin = "round";
         ctx.strokeStyle = "#050a14";
         ctx.stroke();
         ctx.restore();
       }
 
-      function drawHandles(x, y, w, h) {
+      function drawHandles(x, y, w, h, alpha) {
         const s = 4;
+        ctx.save();
+        ctx.globalAlpha = alpha;
         ctx.fillStyle = "#ffffff";
         ctx.strokeStyle = "#38bdf8";
         ctx.lineWidth = 1;
@@ -1833,39 +1731,40 @@
           ctx.fillRect(px - s / 2, py - s / 2, s, s);
           ctx.strokeRect(px - s / 2, py - s / 2, s, s);
         }
+        ctx.restore();
       }
 
       function step(ts) {
         if (!lastTs) lastTs = ts;
-        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        // Clamp delta so even a slow frame never jumps harshly
+        const dt = Math.min(0.033, Math.max(0.004, (ts - lastTs) / 1000));
         lastTs = ts;
 
         ctx.clearRect(0, 0, vw, vh);
 
-        // 1. Dispatch real jobs
         dispatchJobs();
 
-        // Draw subtle red left margin engineering line only while actively constructing
-        const hasWork = Array.from(jobs.values()).some(j => j.stage === "active" || j.stage === "queued") || matrixActive;
-        const card = document.getElementById("mainCard");
-        if (hasWork && card) {
-          const cr = card.getBoundingClientRect();
+        const hasWork = Array.from(jobs.values()).some(j => j.stage === "active" || j.stage === "queued");
+
+        // Subtle red left alignment rail while actively constructing
+        if (hasWork) {
+          const lx = cardLeftEdge - curScrollX;
           ctx.save();
-          ctx.strokeStyle = "rgba(244, 63, 94, 0.24)";
+          ctx.strokeStyle = "rgba(244, 63, 94, 0.2)";
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.moveTo(cr.left + 18, 0);
-          ctx.lineTo(cr.left + 18, vh);
+          ctx.moveTo(lx, 0);
+          ctx.lineTo(lx, vh);
           ctx.stroke();
           ctx.restore();
         }
 
-        // 2. Draw temporary Figma alignment snap lines
+        // Smooth fading alignment snap guides
         for (let i = snapLines.length - 1; i >= 0; i--) {
           const sl = snapLines[i];
           sl.life -= dt;
           if (sl.life <= 0) { snapLines.splice(i, 1); continue; }
-          const a = (sl.life / sl.maxLife) * 0.6;
+          const a = (sl.life / sl.maxLife) * 0.5;
           ctx.save();
           ctx.globalAlpha = a;
           ctx.lineWidth = 1;
@@ -1885,112 +1784,117 @@
           ctx.restore();
         }
 
-        // 3. Process Active Worker Jobs
+        // Process Active Worker Jobs (PURE MATH — ZERO getBoundingClientRect!)
         jobs.forEach(job => {
           if (job.stage !== "active" || !job.worker) return;
           const w = job.worker;
           const el = job.el;
+          const vx = job.doc.x - curScrollX;
+          const vy = job.doc.y - curScrollY;
+          const bw = job.doc.w;
+          const bh = job.doc.h;
 
           if (job.type === "drag") {
-            const rest = getRestRect(el, job.phase === "work" ? job.ox : 0, job.phase === "work" ? job.oy : 0);
-            const grabX = rest.w * job.grabFracX;
-            const grabY = rest.h * job.grabFracY;
-            const pickX = rest.x + job.startOx + grabX;
-            const pickY = rest.y + job.startOy + grabY;
-            const dropX = rest.x + grabX;
-            const dropY = rest.y + grabY;
+            const grabX = bw * job.grabFracX;
+            const grabY = bh * job.grabFracY;
+            const pickX = vx + job.startOx + grabX;
+            const pickY = vy + job.startOy + grabY;
+            const dropX = vx + grabX;
+            const dropY = vy + grabY;
 
             if (job.phase === "move") {
               job.t = Math.min(1, job.t + dt / job.moveDur);
-              const e = easeInOut(job.t);
+              const e = easeInOutQuart(job.t);
               w.x = w.moveFromX + (pickX - w.moveFromX) * e;
               w.y = w.moveFromY + (pickY - w.moveFromY) * e;
 
-              // Show faint destination slot outline while cursor approaches to pick piece
               ctx.save();
-              ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+              ctx.strokeStyle = "rgba(148, 163, 184, 0.24)";
               ctx.setLineDash([3, 3]);
               ctx.lineWidth = 1;
-              ctx.strokeRect(rest.x, rest.y, rest.w, rest.h);
+              ctx.strokeRect(vx, vy, bw, bh);
               ctx.setLineDash([]);
               ctx.restore();
 
               if (job.t >= 1) {
-                // Click & grab the actual DOM element!
                 spawnClick(w, pickX, pickY, "#38bdf8");
                 el.classList.remove("wk-hidden");
-                el.classList.add("wk-dragging");
-                el.style.transform = `translate3d(${job.startOx}px, ${job.startOy}px, 0) scale(0.95)`;
+                el.classList.add("wk-active");
+                el.style.opacity = "0";
+                el.style.transform = `translate3d(${job.startOx}px, ${job.startOy}px, 0) scale(0.96)`;
                 job.phase = "work";
                 job.t = 0;
               }
             } else if (job.phase === "work") {
               job.t = Math.min(1, job.t + dt / job.workDur);
-              const e = easeInOut(job.t);
-              job.ox = job.startOx * (1 - e);
-              job.oy = job.startOy * (1 - e);
-              const sc = 0.95 + 0.05 * e;
+              const e = easeOutQuint(job.t);
+              const curOx = job.startOx * (1 - e);
+              const curOy = job.startOy * (1 - e);
+              const sc = 0.96 + 0.04 * e;
+              const op = Math.min(1, job.t * 2.4);
 
-              el.style.transform = `translate3d(${job.ox.toFixed(1)}px, ${job.oy.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
-              w.x = rest.x + job.ox + grabX;
-              w.y = rest.y + job.oy + grabY;
+              el.style.opacity = op.toFixed(3);
+              el.style.transform = `translate3d(${curOx.toFixed(2)}px, ${curOy.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+              w.x = vx + curOx + grabX;
+              w.y = vy + curOy + grabY;
 
-              // Crisp blue destination slot + corner handles while dragging into place
-              ctx.save();
-              ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
-              ctx.setLineDash([3, 3]);
-              ctx.lineWidth = 1;
-              ctx.strokeRect(rest.x, rest.y, rest.w, rest.h);
-              ctx.setLineDash([]);
-              drawHandles(rest.x + job.ox, rest.y + job.oy, rest.w, rest.h);
-              ctx.restore();
+              // Subtle destination guide + selection corners that fade cleanly as element lands
+              const guideAlpha = (1 - e) * 0.7;
+              if (guideAlpha > 0.03) {
+                ctx.save();
+                ctx.globalAlpha = guideAlpha;
+                ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+                ctx.setLineDash([3, 3]);
+                ctx.lineWidth = 1;
+                ctx.strokeRect(vx, vy, bw, bh);
+                ctx.setLineDash([]);
+                ctx.restore();
+                drawHandles(vx + curOx, vy + curOy, bw, bh, guideAlpha);
+              }
 
               if (job.t >= 1) {
-                // Click-drop into exact slot!
                 spawnClick(w, dropX, dropY, "#facc15");
-                spawnSnap(rest.x, rest.y, 0.22);
+                spawnSnap(vx, vy);
                 finalizeElement(job);
                 w.state = "parked";
                 w.job = null;
-                w.restTimer = 0.14;
               }
             }
           } else if (job.type === "type") {
-            const r = el.getBoundingClientRect();
-            const textStartX = r.left + r.width * 0.14;
-            const textEndX = r.left + r.width * 0.86;
-            const textY = r.top + r.height * 0.55;
+            const textStartX = vx + bw * 0.14;
+            const textEndX = vx + bw * 0.86;
+            const textY = vy + bh * 0.55;
 
             if (job.phase === "move") {
               job.t = Math.min(1, job.t + dt / job.moveDur);
-              const e = easeInOut(job.t);
+              const e = easeInOutQuart(job.t);
               w.x = w.moveFromX + (textStartX - w.moveFromX) * e;
               w.y = w.moveFromY + (textY - w.moveFromY) * e;
+
               if (job.t >= 1) {
                 spawnClick(w, textStartX, textY, "#ffffff");
                 el.classList.remove("wk-hidden");
+                el.classList.add("wk-active");
                 el.style.opacity = "1";
-                el.style.visibility = "visible";
                 job.phase = "work";
                 job.t = 0;
               }
             } else if (job.phase === "work") {
               job.t = Math.min(1, job.t + dt / job.workDur);
-              const count = Math.max(1, Math.floor(job.t * job.fullText.length));
-              el.textContent = job.fullText.slice(0, count);
+              const count = Math.max(1, Math.floor(easeOutCubic(job.t) * job.fullText.length));
+              if (count !== job.lastCharCount) {
+                el.textContent = job.fullText.slice(0, count);
+                job.lastCharCount = count;
+              }
 
-              const frac = count / Math.max(1, job.fullText.length);
+              const frac = easeOutCubic(job.t);
               const cx = textStartX + (textEndX - textStartX) * frac;
-              w.x = cx + 4;
+              w.x = cx + 5;
               w.y = textY + 2;
 
-              // Draw crisp blinking text caret right at typing position
               ctx.save();
               ctx.fillStyle = "#facc15";
-              ctx.fillRect(cx, r.top + 3, 2, Math.max(12, r.height - 6));
-              ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
-              ctx.lineWidth = 1;
-              ctx.strokeRect(r.left, r.top, r.width, r.height);
+              ctx.fillRect(cx, vy + 4, 2, Math.max(12, bh - 8));
               ctx.restore();
 
               if (job.t >= 1) {
@@ -1998,117 +1902,73 @@
                 finalizeElement(job);
                 w.state = "parked";
                 w.job = null;
-                w.restTimer = 0.12;
               }
             }
-          } else if (job.type === "box" || job.type === "matrix") {
-            const r = el.getBoundingClientRect();
-            const vx = r.left, vy = r.top, bw = r.width, bh = r.height;
-
+          } else if (job.type === "box") {
             if (job.phase === "move") {
               job.t = Math.min(1, job.t + dt / job.moveDur);
-              const e = easeInOut(job.t);
+              const e = easeInOutQuart(job.t);
               w.x = w.moveFromX + (vx - w.moveFromX) * e;
               w.y = w.moveFromY + (vy - w.moveFromY) * e;
+
               if (job.t >= 1) {
                 spawnClick(w, vx, vy, "#38bdf8");
+                el.classList.remove("wk-hidden");
+                el.classList.add("wk-active");
+                el.style.opacity = "0";
+                el.style.transform = "scale(0.98)";
                 job.phase = "work";
                 job.t = 0;
               }
             } else if (job.phase === "work") {
               job.t = Math.min(1, job.t + dt / job.workDur);
-              const e = easeOut(job.t);
+              const e = easeOutQuint(job.t);
               const cw = Math.max(10, bw * e);
               const ch = Math.max(10, bh * e);
 
-              // Cursor physically drags bottom-right corner to draw the box
               w.x = vx + cw;
               w.y = vy + ch;
 
-              ctx.save();
-              ctx.fillStyle = "rgba(11, 21, 40, 0.55)";
-              ctx.strokeStyle = "rgba(56, 189, 248, 0.75)";
-              ctx.lineWidth = 1;
-              ctx.fillRect(vx, vy, cw, ch);
-              ctx.strokeRect(vx, vy, cw, ch);
-              drawHandles(vx, vy, cw, ch);
+              // Smooth cross-fade reveal inside the drawn frame (eliminates harsh cut-in!)
+              const fade = Math.max(0, Math.min(1, (job.t - 0.35) / 0.65));
+              el.style.opacity = fade.toFixed(3);
+              el.style.transform = `scale(${(0.98 + 0.02 * fade).toFixed(4)})`;
 
-              // Crisp WxH dimension pill
-              if (cw > 52) {
-                ctx.font = "600 8.5px ui-monospace, SFMono-Regular, Menlo, monospace";
-                const lbl = Math.round(cw) + "×" + Math.round(ch);
-                const tw = ctx.measureText(lbl).width + 8;
-                ctx.fillStyle = "#0b1528";
-                ctx.fillRect(vx + cw - tw, vy - 14, tw, 12);
-                ctx.strokeStyle = "rgba(56, 189, 248, 0.6)";
-                ctx.strokeRect(vx + cw - tw, vy - 14, tw, 12);
-                ctx.fillStyle = "#7dd3fc";
-                ctx.fillText(lbl, vx + cw - tw + 4, vy - 5);
+              const boxAlpha = Math.max(0, 1 - fade * 0.9);
+              if (boxAlpha > 0.03) {
+                ctx.save();
+                ctx.globalAlpha = boxAlpha;
+                ctx.fillStyle = "rgba(11, 21, 40, 0.45)";
+                ctx.strokeStyle = "rgba(56, 189, 248, 0.72)";
+                ctx.lineWidth = 1;
+                ctx.fillRect(vx, vy, cw, ch);
+                ctx.strokeRect(vx, vy, cw, ch);
+                ctx.restore();
+                drawHandles(vx, vy, cw, ch, boxAlpha);
               }
-              ctx.restore();
 
               if (job.t >= 1) {
                 spawnClick(w, vx + bw, vy + bh, "#facc15");
-                spawnSnap(vx, vy, 0.22);
+                spawnSnap(vx, vy);
                 finalizeElement(job);
-                if (job.type === "matrix") startMatrixCellClicks();
                 w.state = "parked";
                 w.job = null;
-                w.restTimer = 0.12;
               }
             }
           }
         });
 
-        // 4. Process 37-Tool Matrix Workers (Surgical Cell-by-Cell Clicking)
-        for (const w of workers) {
-          if (w.state !== "cell" || !w.cellJob) continue;
-          const cr = w.cellJob.cell.getBoundingClientRect();
-          const cx = cr.left + cr.width * 0.5;
-          const cy = cr.top + cr.height * 0.5;
-
-          w.moveT = Math.min(1, w.moveT + dt / w.moveDur);
-          const e = easeOut(w.moveT);
-          w.x = w.moveFromX + (cx - w.moveFromX) * e;
-          w.y = w.moveFromY + (cy - w.moveFromY) * e;
-
-          if (w.moveT >= 1) {
-            const cj = w.cellJob;
-            cj.done = true;
-            matrixDoneCount = Math.min(37, matrixDoneCount + 1);
-            cj.cell.classList.add(cj.cell.dataset.litClass, "pop");
-            setTimeout(() => cj.cell.classList.remove("pop"), 160);
-            spawnClick(w, cx, cy, "#4ade80");
-            updateMatrixText();
-
-            // Immediately hop to next sequential cell
-            const next = matrixQueue.find(c => !c.done && !c.claimed);
-            if (next) {
-              next.claimed = true;
-              w.cellJob = next;
-              w.moveFromX = w.x;
-              w.moveFromY = w.y;
-              w.moveT = 0;
-              w.moveDur = 0.085;
-            } else {
-              w.state = "parked";
-              w.cellJob = null;
-            }
-          }
-        }
-
-        // 5. Update Status & Handle Parked Workers (100% STABLE — NEVER FLOAT OR ORBIT)
+        // Status HUD & Silky Fade Out When Done
         if (!hasWork) {
           idleCleanTimer += dt;
           if (statusEl) {
             statusEl.classList.remove("building");
-            statusEl.innerHTML = '<span class="dot"></span> LIVE OS • 37 TOOLS';
+            statusEl.innerHTML = '<span class="dot"></span> LIVE OS';
           }
-          // Stay completely still/stable for 0.35s so user sees finished placement, then fade out cleanly
-          if (idleCleanTimer > 0.35) {
+          if (idleCleanTimer > 0.32) {
             workers.forEach(w => {
               w.state = "exit";
-              w.alpha = Math.max(0, w.alpha - dt * 2.8);
+              w.targetAlpha = 0;
             });
           }
         } else {
@@ -2116,40 +1976,45 @@
           if (statusEl) {
             const pct = totalJobs > 0 ? Math.min(99, Math.round((doneJobs / totalJobs) * 100)) : 50;
             statusEl.classList.add("building");
-            statusEl.innerHTML = `<span class="dot"></span> AGENTS BUILDING • ${pct}%`;
+            statusEl.innerHTML = `<span class="dot"></span> BUILDING • ${pct}%`;
           }
         }
 
-        // 6. Draw Click Ripples & Crisp Pointers
+        // Draw Click Ripples
         for (let i = clicks.length - 1; i >= 0; i--) {
           const c = clicks[i];
-          c.r += dt * 46;
-          c.alpha -= dt * 3.8;
+          c.r += dt * 42;
+          c.alpha -= dt * 3.4;
           if (c.alpha <= 0) { clicks.splice(i, 1); continue; }
           ctx.save();
           ctx.strokeStyle = c.color;
           ctx.globalAlpha = c.alpha;
-          ctx.lineWidth = 1.2;
+          ctx.lineWidth = 1.15;
           ctx.beginPath();
           ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
         }
 
+        // Smooth Alpha Blending & Click-Dip on Pointers
         for (const w of workers) {
+          const alphaSpeed = w.targetAlpha > w.alpha ? 6.5 : 3.2;
+          w.alpha += (w.targetAlpha - w.alpha) * Math.min(1, dt * alphaSpeed);
+          if (w.alpha < 0.01 && w.targetAlpha === 0) w.alpha = 0;
+
           if (w.clickTimer > 0) {
             w.clickTimer = Math.max(0, w.clickTimer - dt);
-            w.clickScale = 0.8 + 0.2 * (1 - w.clickTimer / 0.14);
+            w.clickScale = 0.82 + 0.18 * (1 - w.clickTimer / 0.16);
           } else {
             w.clickScale = 1;
           }
-          // Only draw workers that are on-duty or stably parked after finishing a job
+
           if (w.alpha > 0.02) {
             drawCursor(w.x, w.y, w.clickScale, w.alpha);
           }
         }
 
-        // Sleep loop completely once faded out (0% idle battery/CPU)
+        // Sleep loop completely once idle (0% battery/CPU)
         const anyVisible = workers.some(w => w.alpha > 0.02);
         if (!hasWork && !anyVisible && clicks.length === 0 && snapLines.length === 0) {
           ctx.clearRect(0, 0, vw, vh);
@@ -2181,21 +2046,44 @@
         jobs.clear();
         totalJobs = 0;
         doneJobs = 0;
-        matrixActive = false;
         idleCleanTimer = 0;
 
         if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
 
-        matrixCells.forEach(c => c.classList.remove("lit-g", "lit-c", "lit-y", "pop"));
+        // STEP 1: Restore & Batch-Measure ALL elements in ONE layout pass (Zero Thrashing)
+        const nodes = Array.from(document.querySelectorAll("[data-job]"));
+        nodes.forEach(el => {
+          el.classList.remove("wk-hidden", "wk-active", "wk-done");
+          el.style.transform = "";
+          el.style.opacity = "";
+          if (el.getAttribute("data-job") === "type" && el.dataset.origText) {
+            el.textContent = el.dataset.origText;
+          }
+        });
 
-        document.querySelectorAll("[data-job]").forEach(el => {
-          const r = el.getBoundingClientRect();
-          const visibleNow = r.top < vh + 90 && r.bottom > -40;
-          armElement(el, visibleNow, false);
+        curScrollX = window.scrollX;
+        curScrollY = window.scrollY;
+        const card = document.getElementById("mainCard");
+        if (card) cardLeftEdge = card.getBoundingClientRect().left + curScrollX + 18;
+
+        const measured = nodes.map(el => ({
+          el,
+          doc: measureElement(el)
+        }));
+
+        // STEP 2: Arm & Hide in ONE write pass
+        measured.forEach(({ el, doc }) => {
+          const topV = doc.y - curScrollY;
+          const botV = topV + doc.h;
+          const visibleNow = topV < vh + 80 && botV > -40;
+          const job = createJobFromMeasurement(el, doc, visibleNow, false);
+          jobs.set(el, job);
+          totalJobs++;
+          applyHiddenState(job);
         });
 
         createWorkers();
-        watchTimer = setInterval(checkScroll, 240);
+        watchTimer = setInterval(checkScroll, 220);
         ensureLoop();
       }
 
@@ -2208,11 +2096,19 @@
           if (!document.body.contains(el)) jobs.delete(el);
         });
 
-        arr.forEach((el, idx) => {
+        // Batch read first, then batch write
+        const measured = arr.map((el, idx) => {
           el.setAttribute("data-job", "drag");
           el.setAttribute("data-wave", String(idx));
           el.setAttribute("data-from", idx % 2 === 0 ? "left" : "right");
-          armElement(el, true, true);
+          return { el, doc: measureElement(el) };
+        });
+
+        measured.forEach(({ el, doc }) => {
+          const job = createJobFromMeasurement(el, doc, true, true);
+          jobs.set(el, job);
+          totalJobs++;
+          applyHiddenState(job);
         });
 
         idleCleanTimer = 0;
@@ -2233,7 +2129,7 @@
         startFresh(true);
       }
 
-      return { init, replay, buildList, checkScroll };
+      return { init, replay, buildList, checkScroll, refreshPositions };
     })();
 
     document.addEventListener('keydown', e => {
@@ -2251,7 +2147,6 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       applyAppConfig();
-      initToolMatrix();
       setTimeout(() => WorkerSwarm.init(), 80);
     });
   </script>
