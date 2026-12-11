@@ -858,7 +858,6 @@
     <div class="sub-pill" id="heroSub" data-job="type" data-wave="1">24/7 Personal Android AI Assistant</div>
     <p class="tagline" data-job="box" data-wave="2">Sirf chatbot nahi — tumhara smart <b>Hands-Free Assistant</b>. Natural voice, daily phone control, smart auto-replies aur <b>100% Local Privacy</b> — bina kisi PC ke.</p>
 
-    <!-- Clean Customer-Friendly Highlights -->
     <div class="spec-strip">
       <div class="spec-pill" data-job="drag" data-wave="2" data-from="left"><span class="spec-num">100%</span><span class="spec-lbl">Native App</span></div>
       <div class="spec-pill" data-job="drag" data-wave="2" data-from="top"><span class="spec-num">24/7</span><span class="spec-lbl">Live Voice</span></div>
@@ -1033,9 +1032,9 @@
        ⚡ ONE-PLACE UPDATE CONFIG (Future updates mein SIRF yahan badlo)
        ============================================================== */
     const APP_CONFIG = {
-      version: "5.2.8",                  // Agli update mein bas "5.2.9" kar dena
-      apkSize: "3.02 MB",                // Naye APK ka size yahan update karo
-      customApkFile: "",                 // Blank chhodo = auto "./PandaAI-v5.2.8.apk"
+      version: "5.2.8",
+      apkSize: "3.02 MB",
+      customApkFile: "",
       telegramUser: "PandaAI_Official_DEEP"
     };
 
@@ -1058,7 +1057,7 @@
       }
     }
 
-    /* ===== 1. INTERACTIVE PREVIEW DEMOS (100% CUSTOMER FRIENDLY) ===== */
+    /* ===== 1. INTERACTIVE PREVIEW DEMOS ===== */
     const demos = [
       {
         tag: "🚗 Smart Driving Status Active",
@@ -1101,7 +1100,7 @@
       }, 18);
     }
 
-    /* ===== 2. CORE FEATURE CARD MODAL DETAILS (ZERO TECH JARGON) ===== */
+    /* ===== 2. CORE FEATURE CARD MODAL DETAILS (SYNTAX FIXED) ===== */
     const featureDetails = [
       {
         icon: "🧠",
@@ -1140,7 +1139,7 @@
         title: "Calls, VIP & Auto-Reply",
         points: [
           "Family, Partner aur VIP contacts ke liye alag priority, language aur respectful tone set karo.",
-          "Driving ya Meeting Status: "30 min busy hoon" bolte hi incoming messages ko polite auto-reply milta hai aur time pura hone par status khud hat jata hai.",
+          "Driving ya Meeting Status: '30 min busy hoon' bolte hi incoming messages ko polite auto-reply milta hai aur time pura hone par status khud hat jata hai.",
           "Missed calls, recent SMS aur app notifications ki quick summary 1 command mein."
         ],
         example: 'Bolo: "Main 45 min driving pe hoon" — sabko polite update mil jayega aur 45 min baad normal mode apne aap wapas aa jayega.'
@@ -1188,7 +1187,7 @@
       document.body.classList.remove('modal-open');
     }
 
-    /* ===== 3. CUSTOMER-SAFE SHOWCASE TABS (BENEFITS ONLY — ZERO TECH LEAKS) ===== */
+    /* ===== 3. CUSTOMER-SAFE SHOWCASE TABS ===== */
     const showcaseTabs = [
       {
         label: "🧠 Smart AI",
@@ -1336,7 +1335,7 @@
     }
 
     /* =========================================================================
-       4. BUTTERY-SMOOTH 60FPS PRECISION WORKER ENGINE
+       4. BUTTERY-SMOOTH 60FPS PRECISION WORKER ENGINE (WORKS EVEN IN BATTERY SAVER)
        ========================================================================= */
     const WorkerSwarm = (() => {
       const canvas = document.getElementById("workerCanvas");
@@ -1932,7 +1931,6 @@
       }
 
       function startFresh(scrollTop) {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         if (rafId) cancelAnimationFrame(rafId);
         if (watchTimer) clearInterval(watchTimer);
         running = false;
@@ -1982,7 +1980,6 @@
       }
 
       function buildList(nodeList) {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const arr = Array.from(nodeList);
         if (!arr.length) return;
 
@@ -2010,7 +2007,6 @@
       }
 
       function init() {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         resize();
         window.addEventListener("resize", resize);
         window.addEventListener("scroll", checkScroll, { passive: true });
